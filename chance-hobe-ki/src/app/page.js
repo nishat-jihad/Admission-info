@@ -10,7 +10,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NewsCorner from "@/components/NewsCorner";
 import HeroLatestNews from "@/components/HeroLatestNews";
-import AgriCalcCard from "@/components/AgriCalcCard";
 import AppHome from "@/components/AppHome";
 import { IS_APP } from "@/lib/appConfig";
 
@@ -194,10 +193,6 @@ function WebHome() {
               alt="CUET ক্যাম্পাস"
               loading="lazy"
             />
-          </div>
-
-          <div className="hero-promo">
-            <AgriCalcCard />
           </div>
 
           <HeroLatestNews />
