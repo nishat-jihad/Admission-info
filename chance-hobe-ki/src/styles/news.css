@@ -1,32 +1,3 @@
-/* ============================================================================
-   NEWS — ব্রেকিং বার, News Corner (হোম), সকল নিউজ পেজ, নিউজের পেজ।
-   সব ক্লাসের নাম `news-` দিয়ে শুরু, তাই globals.css-এর কোনো স্টাইলের সাথে মেশে না।
-   রং/শ্যাডো globals.css-এর :root ভেরিয়েবল (--red, --black, --green ...) থেকে নেওয়া।
-   ============================================================================ */
-
-/* ---------- ছোট ট্যাগ (নতুন / ক্যাটাগরি) ---------- */
-.news-new-tag {
-  display: inline-block;
-  flex: 0 0 auto;
-  background: var(--blue);
-  color: #fff;
-  font-size: 9.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0 5px;
-  border-radius: 3px;
-  white-space: nowrap;
-}
-.news-cat {
-  display: inline-block;
-  background: var(--red);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.6;
-  padding: 2px 12px;
-  border-radius: 999px;
-}
 .news-date {
   display: inline-flex;
   align-items: center;
@@ -191,19 +162,6 @@
   width: 56px;
   height: 56px;
   opacity: 0.9;
-}
-.news-new-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 1;
-  background: var(--blue);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 1px 7px;
-  border-radius: 4px;
 }
 .news-card-body {
   display: flex;
