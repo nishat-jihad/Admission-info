@@ -9,7 +9,6 @@ import AppBootstrap from "@/components/AppBootstrap";
 import { IS_APP } from "@/lib/appConfig";
 import ApplyPopup from "@/components/ApplyPopup";
 import CustomContextMenu from "@/components/CustomContextMenu";
-import ChatBubble from "@/components/ChatBubble";
 import { updates } from "@/data/updates";
 import { examDates } from "@/data/examDates";
 import { buildAdmissionCalendar } from "@/lib/examCalendar";
@@ -121,7 +120,6 @@ export default function RootLayout({ children }) {
         ) : (
           <>
             <CustomContextMenu />
-            <ChatBubble />
             <Analytics />
             <Script id="microsoft-clarity" strategy="afterInteractive">
               {`
