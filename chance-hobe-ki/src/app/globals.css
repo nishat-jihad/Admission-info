@@ -98,13 +98,6 @@ header.navbar {
     -1px 1px 0 var(--black);
   transform: rotate(-2deg);
 }
-.logo-block .tagline {
-  font-size: 13px;
-  font-weight: 500;
-  color: #444;
-  margin-top: 2px;
-  margin-left: 3px;
-}
 
 /* PC: nav absolute-centered, তাই header-এর উচ্চতা আলাদা করে ঠিক করা */
 @media (min-width: 901px) {
@@ -530,14 +523,6 @@ nav.nav-links a.nav-icon-link.active .nav-label {
   box-shadow: none;
   transform: none;
 }
-/* অ্যাপ-ডাউনলোড বার + কৃষি কার্ড একসাথে, মাঝে অল্প ফাঁক */
-.hero-promo {
-  grid-column: 1 / -1;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: 1fr;
@@ -591,121 +576,6 @@ nav.nav-links a.nav-icon-link.active .nav-label {
     order: -1;
     max-width: 460px;
     margin: 0 auto;
-  }
-}
-
-/* ---------- SOCIAL PROMO BANNER (Telegram + Facebook) ----------
-   Navbar-এর ঠিক নিচে, hero-এর viewport-centering-এর বাইরে বসানো — এতে
-   উপরের গ্যাপ নির্দিষ্ট (margin-top দিয়ে কন্ট্রোল করা) থাকে, hero-section
-   vertically-center হওয়ার কারণে বড় ফাঁকা জায়গা তৈরি হয় না।
-   ডেস্কটপে hero-inner-এর গ্রিড কলাম (1.05fr/0.95fr) কপি করে বসানো হয়েছে,
-   তাই বক্সটা শুধু টাইটেল-কলামের সমান জায়গা জুড়ে থাকে, কোলাজ পর্যন্ত না গিয়ে। */
-.hero-banner-row {
-  width: 100%;
-  max-width: 1200px;
-  margin: 6px auto 0;
-  padding: 0 24px;
-}
-.social-promo-banner {
-  background: transparent;
-  border: 1.5px solid var(--black);
-  border-radius: 10px;
-  padding: 4px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: fit-content;
-  max-width: 100%;
-}
-.social-promo-text {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--black);
-}
-.social-promo-text-short {
-  display: none;
-}
-.social-promo-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-.social-promo-icon-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: transform 0.12s ease;
-}
-.social-promo-icon-btn:hover {
-  transform: translateY(-2px);
-}
-.social-promo-telegram {
-  background: #229ed9;
-}
-.social-promo-facebook {
-  background: #1877f2;
-}
-.social-promo-icon-btn .social-promo-icon {
-  width: 13px;
-  height: 13px;
-  fill: #fff;
-}
-.social-promo-close-btn {
-  background: transparent;
-  border: none;
-  color: #666;
-  cursor: pointer;
-  padding: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.social-promo-close-btn .social-promo-icon {
-  width: 15px;
-  height: 15px;
-}
-@media (min-width: 901px) {
-  .hero-banner-row {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 56px;
-  }
-  .social-promo-banner {
-    grid-column: 1;
-    justify-self: start;
-  }
-}
-@media (max-width: 640px) {
-  .hero-banner-row {
-    margin-top: 4px;
-  }
-  .social-promo-banner {
-    padding: 4px 8px;
-    border-radius: 9px;
-    gap: 8px;
-  }
-  .social-promo-text-full {
-    display: none;
-  }
-  .social-promo-text-short {
-    display: inline;
-  }
-  .social-promo-text {
-    font-size: 11.5px;
-  }
-  .social-promo-icon-btn {
-    width: 24px;
-    height: 24px;
-  }
-  .social-promo-icon-btn .social-promo-icon {
-    width: 12px;
-    height: 12px;
   }
 }
 
@@ -842,11 +712,6 @@ nav.nav-links a.nav-icon-link.active .nav-label {
   height: 100%;
   object-fit: cover;
   object-position: center;
-}
-.uni-photo .icon-fallback {
-  position: relative;
-  z-index: 1;
-  display: none;
 }
 .uni-name-badge {
   align-self: flex-start;
@@ -1033,33 +898,11 @@ nav.nav-links a.nav-icon-link.active .nav-label {
   color: #8a6d00;
   border: 1.5px solid #ffe6a3;
 }
-.result-line {
-  line-height: 1.7;
-}
-.result-line.result-grade {
-  margin-top: 4px;
-  font-size: 16px;
-  font-weight: 800;
-}
 .hsc-result-title {
   font-family: "SolaimanLipi", "Nirmala UI", sans-serif;
   font-weight: 700;
   font-size: clamp(18px, 2.6vw, 26px);
   margin-bottom: 8px;
-}
-.hsc-result-number {
-  font-family: "SolaimanLipi", "Nirmala UI", sans-serif;
-  font-weight: 800;
-  font-size: clamp(28px, 4vw, 34px);
-  line-height: 1.1;
-  margin-bottom: 6px;
-}
-.hsc-result-grade {
-  font-family: "SolaimanLipi", "Nirmala UI", sans-serif;
-  font-size: clamp(20px, 3vw, 24px);
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--black);
 }
 .hsc-result-table {
   margin-top: 4px;
@@ -1155,12 +998,6 @@ nav.nav-links a.nav-icon-link.active .nav-label {
   min-width: 160px;
   margin-bottom: 0;
 }
-.uni-chip-grid {
-  margin-top: 4px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-}
 .uni-chip {
   display: flex;
   align-items: center;
@@ -1177,55 +1014,6 @@ nav.nav-links a.nav-icon-link.active .nav-label {
 }
 .uni-chip .tick {
   font-size: 17px;
-}
-.general-result-table-wrap {
-  margin-top: 4px;
-}
-.general-result-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  border: 1.5px solid var(--black);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: var(--shadow-hard);
-}
-.general-result-table td {
-  padding: 13px 18px;
-  border-bottom: 1px solid #eee;
-}
-.general-result-table tr:last-child td {
-  border-bottom: none;
-}
-.general-result-link {
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--blue);
-  text-decoration: underline;
-}
-.general-result-link:hover {
-  color: var(--blue-dark);
-}
-.general-empty {
-  margin-top: 18px;
-  font-size: 14px;
-  color: #a3251c;
-  background: #fbe7e5;
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-.excluded-note {
-  margin-top: 20px;
-  font-size: 13px;
-  color: #8a6d00;
-  line-height: 1.8;
-  background: #fff7e0;
-  border: 1.2px solid #ffe6a3;
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-.excluded-note b {
-  font-weight: 700;
 }
 .hsc-fields-grid {
   display: grid;
@@ -1393,10 +1181,6 @@ nav.nav-links a.nav-icon-link.active .nav-label {
   flex: 0 0 300px;
   position: sticky;
   top: 20px;
-}
-.hsc-grading-mobile {
-  display: block;
-  margin: 18px 0 4px;
 }
 .grading-panel-title {
   font-weight: 700;
@@ -1626,101 +1410,6 @@ footer.site-footer {
   }
 }
 
-/* ---------- COOKIE CONSENT ---------- */
-.cookies-card {
-  position: fixed;
-  left: 20px;
-  bottom: 20px;
-  z-index: 9999;
-  width: 280px;
-  background-color: rgb(255, 250, 250);
-  border-radius: 10px;
-  border: 1px solid rgb(206, 206, 206);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-  gap: 15px;
-  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.18);
-  opacity: 0;
-  transform: translateY(24px);
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-.cookies-card.show {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-.cookie-heading {
-  color: rgb(34, 34, 34);
-  font-weight: 800;
-  margin: 0;
-}
-.cookie-para {
-  font-size: 11px;
-  font-weight: 400;
-  color: rgb(51, 51, 51);
-  margin: 0;
-  line-height: 1.6;
-}
-.button-wrapper {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.cookie-button {
-  width: 50%;
-  padding: 8px 0;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 13px;
-}
-.accept {
-  background-color: rgb(34, 34, 34);
-  color: #fff;
-}
-.reject {
-  background-color: #ececec;
-  color: rgb(34, 34, 34);
-}
-.accept:hover {
-  background-color: rgb(0, 0, 0);
-}
-.reject:hover {
-  background-color: #ddd;
-}
-.exit-button {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-.exit-button:hover {
-  background-color: #ddd;
-}
-.svgIconCross {
-  height: 10px;
-}
-@media (max-width: 380px) {
-  .cookies-card {
-    left: 12px;
-    right: 12px;
-    width: auto;
-  }
-}
-
 /* ---------- CONTACT PAGE ---------- */
 main.page {
   max-width: 900px;
@@ -1805,106 +1494,6 @@ main.page {
 .sticker .label .v {
   font-size: 14.5px;
   font-weight: 600;
-}
-.form-card {
-  margin-top: 40px;
-  background: var(--card-bg);
-  border: 1.5px solid var(--black);
-  border-radius: 12px;
-  box-shadow: var(--shadow-hard);
-  padding: 28px 28px 26px;
-}
-.form-card h2 {
-  font-family: "SolaimanLipi", "Nirmala UI", sans-serif;
-  font-weight: 700;
-  font-size: 21px;
-  margin-bottom: 4px;
-}
-.form-card > p.hint {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 20px;
-}
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.form-field {
-  margin-bottom: 16px;
-}
-.form-field label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #333;
-  margin-bottom: 6px;
-}
-.form-field input,
-.form-field textarea {
-  width: 100%;
-  border: 1.5px solid #d8dee8;
-  border-radius: 8px;
-  background: #fafbfc;
-  padding: 10px 12px;
-  font-size: 14px;
-  color: var(--black);
-  outline: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-.form-field textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-  color: #a9afbb;
-}
-.form-field input:focus,
-.form-field textarea:focus {
-  border-color: var(--green);
-  background: #fff;
-}
-.send-btn {
-  background: var(--green);
-  color: #fff;
-  border: 1.5px solid var(--black);
-  font-weight: 700;
-  font-size: 15px;
-  padding: 11px 28px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: var(--shadow-hard);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-}
-.send-btn:hover {
-  background: var(--green-dark);
-}
-.send-btn:active {
-  transform: translate(2px, 3px);
-  box-shadow: none;
-}
-.form-success {
-  display: none;
-  margin-top: 14px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--green-dark);
-  background: #eaf7ee;
-  border: 1.5px solid var(--green);
-  border-radius: 8px;
-  padding: 10px 14px;
-}
-.form-success.show {
-  display: block;
-}
-@media (max-width: 560px) {
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-  .form-card {
-    padding: 22px 18px;
-  }
 }
 
 /* ---------- ABOUT PAGE ---------- */
@@ -2809,12 +2398,6 @@ section.block h2 .circular-tag {
   font-size: 19px;
   color: var(--black);
 }
-.update-date {
-  font-size: 12.5px;
-  color: #888;
-  margin-top: 4px;
-  margin-bottom: 12px;
-}
 .update-uni {
   margin-bottom: 10px;
 }
@@ -2872,52 +2455,6 @@ section.block h2 .circular-tag {
   font-weight: 700;
 }
 
-/* ---------- UNIVERSITY DETAIL PAGE — exam date table ---------- */
-.exam-date-table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-top: 12px;
-}
-.exam-date-table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 1px solid #e2e2e2;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.exam-date-table th {
-  text-align: left;
-  font-family: "SolaimanLipi", "Nirmala UI", sans-serif;
-  font-weight: 700;
-  font-size: 13.5px;
-  background: #eef1f6;
-  color: var(--black);
-  padding: 10px 14px;
-  border-bottom: 1.5px solid #e2e2e2;
-}
-.exam-date-table td {
-  padding: 9px 14px;
-  font-size: 14px;
-  color: #333;
-  border-bottom: 1px solid #ececec;
-}
-.exam-date-table tr:last-child td {
-  border-bottom: none;
-}
-.exam-date-table tr.row-white {
-  background: #ffffff;
-}
-.exam-date-table tr.row-grey {
-  background: #f5f6f8;
-}
-@media (max-width: 640px) {
-  .exam-date-table th,
-  .exam-date-table td {
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-}
-
 /* ---------- EXAM DATES PAGE (একত্রে ভর্তি পরীক্ষার তারিখসমূহ) ---------- */
 .exam-notice {
   margin-top: 20px;
@@ -2940,85 +2477,9 @@ section.block h2 .circular-tag {
   color: #666;
   font-style: italic;
 }
-.exam-unit-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin-top: 32px;
-}
-.exam-unit-table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 8px;
-}
-.exam-unit-table {
-  width: 100%;
-  min-width: 520px;
-  border-collapse: collapse;
-  border: 2px solid var(--black);
-  background: #ffffff;
-}
-.exam-unit-table th,
-.exam-unit-table td {
-  border: 1.5px solid var(--black);
-  padding: 14px 16px;
-  text-align: center;
-  font-size: 15px;
-}
-.exam-unit-header {
-  font-family: "SolaimanLipi", "Nirmala UI", sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  background: #eef1f6;
-  padding: 14px 16px;
-}
-.exam-unit-table thead tr:nth-child(2) th {
-  font-weight: 700;
-  font-size: 15px;
-  background: #f7f8fa;
-}
-.exam-uni-cell {
-  font-weight: 700;
-}
-.exam-uni-link {
-  color: var(--blue);
-  text-decoration: underline;
-  font-weight: 700;
-}
-.exam-uni-link:hover {
-  color: var(--blue-dark);
-}
-.exam-uni-short {
-  display: none;
-}
 @media (max-width: 640px) {
   main.page.exam-dates-page {
     padding: 40px 16px 60px;
-  }
-  /* মোবাইলে শুধু শর্ট ফর্ম (DU, CU, ইত্যাদি) দেখানো হয়, যাতে টেবিল প্রস্থে
-     এঁটে যায় আর ডানে scroll করা না লাগে। */
-  .exam-unit-table {
-    min-width: 0;
-    table-layout: fixed;
-  }
-  .exam-unit-table th,
-  .exam-unit-table td {
-    word-break: break-word;
-  }
-  .exam-uni-full {
-    display: none;
-  }
-  .exam-uni-short {
-    display: inline;
-  }
-  .exam-unit-table th,
-  .exam-unit-table td {
-    padding: 10px 6px;
-    font-size: 12.5px;
-  }
-  .exam-unit-header {
-    font-size: 16px;
-    padding: 12px 10px;
   }
 }
 
