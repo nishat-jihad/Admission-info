@@ -112,9 +112,8 @@ export default function ChatBubble() {
         onPointerCancel={onPointerUp}
         onClick={onClick}
       >
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
-          <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.48 1.18 4.72 3.08 6.31L4 21.5l3.9-1.77c1.28.4 2.67.62 4.1.62 5.52 0 10-3.92 10-8.6S17.52 3 12 3z" />
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/chat-cat.png" alt="" width="256" height="256" draggable={false} />
       </button>
     </>
   );
