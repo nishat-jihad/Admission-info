@@ -13,10 +13,6 @@ const TELEGRAM_URL = "https://t.me/admissioninfo26";
 // ছোট আইকন সেট (stroke আইকন, Lucide-স্টাইল)
 const ICONS = {
   check: ["M9 11l3 3L22 4", "M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"],
-  leaf: [
-    "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z",
-    "M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12",
-  ],
   uni: ["M3 22h18", "M6 18v-7M10 18v-7M14 18v-7M18 18v-7", "M12 2l8 5H4z"],
   wrench: [
     "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z",
@@ -82,7 +78,6 @@ const SECTIONS = [
     title: "টুলস",
     items: [
       { href: "/general-check", label: "জেনারেল চেক (SSC+HSC)", icon: "check" },
-      { href: "/agri-cluster-calculator", label: "কৃষি গুচ্ছ ক্যালকুলেটর", icon: "leaf" },
     ],
   },
   {
