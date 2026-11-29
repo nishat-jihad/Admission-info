@@ -79,7 +79,7 @@ Other details:
 ├── .gitattributes
 ├── README.md
 ├── scripts/
-│   └── download-images.mjs          # one-time helper: downloads hotlinked images into /public/images
+│   └── send-notification.mjs        # push-notification sender (used by GitHub Actions)
 └── chance-hobe-ki/                  # the Next.js app (this is the Vercel root directory)
     ├── package.json
     ├── next.config.mjs              # allowed remote image hosts
@@ -285,7 +285,6 @@ The site is deployed on **Vercel** straight from this GitHub repository.
 ## Known limitations
 
 - **Data is manual.** Nothing is fetched from university websites; a person has to read each circular and update the data files.
-- **Some university photos are hotlinked** from third-party sites (allowed in `next.config.mjs`). For long-term reliability, download them into `public/images/` — `scripts/download-images.mjs` can do this (run it from the app folder: `node ../scripts/download-images.mjs`).
 - **Eligibility is a guide, not a guarantee.** Rules differ per unit and change every year.
 
 ---
