@@ -295,12 +295,6 @@ export function getLatestNews(count = NEW_TAG_COUNT) {
   return getAllNews().slice(0, count);
 }
 
-export function isNewNews(slug) {
-  return getAllNews()
-    .slice(0, NEW_TAG_COUNT)
-    .some((n) => n.slug === slug);
-}
-
 export function getNewsMeta(slug) {
   return news.find((n) => n.slug === slug) || null;
 }
