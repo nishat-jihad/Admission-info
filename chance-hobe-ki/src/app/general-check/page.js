@@ -54,32 +54,59 @@ const SUBJECT_FIELDS = [
 
 const toBn = (n) => Number(n).toLocaleString("bn-BD");
 
-// একটাই table: ওপর থেকে নিচে ভার্সিটি → ইঞ্জিনিয়ারিং → মেডিকেল, প্রতিটার ভেতরে ঘরগুলো পাশাপাশি সাজানো
-function ResultTable({ columns, emptyText }) {
+const SECTIONS = [
+  { key: "versity", title: "ভার্সিটি", sub: "সাধারণ ও গুচ্ছ বিশ্ববিদ্যালয়ের আবেদনযোগ্যতা" },
+  { key: "engineering", title: "ইঞ্জিনিয়ারিং", sub: "প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়ের আবেদনযোগ্যতা" },
+  { key: "medical", title: "মেডিকেল", sub: "মেডিকেল ও ডেন্টাল ভর্তির আবেদনযোগ্যতা" },
+];
+
+const STATUS_ORDER = { yes: 0, unknown: 1, no: 2 };
+
+// প্রতিটি ভার্সিটির আলাদা বক্স: নাম, নামের নিচে আন্ডারলাইন লিংক, ডানে যোগ্য/যোগ্য নন ব্যাজ
+function UniResultCard({ u }) {
   return (
-    <div className="gct">
-      {columns.map((col) => (
-        <div className="gct-col" key={col.title}>
-          <div className="gct-head">{col.title}</div>
-          {col.items.length === 0 && <div className="gct-empty">{emptyText}</div>}
-          {col.items.length > 0 && (
-            <div className="gct-items">
-            {col.items.map((u) => (
-              <div className="gct-row" key={u.id}>
-                <Link href={`/university/${u.id}`} className="gct-name">
-                  {u.name}
-                </Link>
-                {/* পারবে/পারবে না হেডিং দেখেই বোঝা যায়; শুধু বিষয়ের GPA লাগলে ছোট নোট */}
-                {u.status === "unknown" && (
-                  <span className="gct-badge unknown">বিষয়ের GPA দাও</span>
-                )}
-              </div>
-            ))}
-            </div>
-          )}
+    <article className={`gc-card ${u.status}`}>
+      <div className="gc-card-top">
+        <div className="gc-card-info">
+          <h4 className="gc-card-name">{u.name}</h4>
+          {u.fullName && <div className="gc-card-full">{u.fullName}</div>}
+          <Link href={`/university/${u.id}`} className="gc-card-link">
+            বিস্তারিত দেখো
+          </Link>
         </div>
-      ))}
-    </div>
+        {u.status === "yes" && <span className="gc-badge yes">যোগ্য</span>}
+        {u.status === "no" && <span className="gc-badge no">যোগ্য নন</span>}
+        {u.status === "unknown" && <span className="gc-badge unknown">GPA লাগবে</span>}
+      </div>
+
+      {u.status === "no" && (
+        <ul className="gc-reasons">
+          {u.reasons.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      )}
+      {u.status === "unknown" && (
+        <p className="gc-card-hint">
+          এটা বলতে HSC-র {u.needs.join(", ")} এর GPA লাগবে — উপরে বসালে যোগ্য কি না দেখাবে।
+        </p>
+      )}
+    </article>
+  );
+}
+
+function ResultSection({ title, sub, items }) {
+  const sorted = [...items].sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
+  return (
+    <section className="gc-section">
+      <h3 className="gc-section-title">{title}</h3>
+      <p className="gc-section-sub">{sub}</p>
+      <div className="gc-card-list">
+        {sorted.map((u) => (
+          <UniResultCard u={u} key={u.id} />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -216,58 +243,41 @@ export default function GeneralCheckPage() {
               {!result && <GpaScaleChart />}
 
               {result && (
-                <div className="result-heading-block">
-                  <div className="result-heading-title">ফলাফল:</div>
-                  <p className="result-heading-sub">
-                    তোমার এই SSC and HSC GPA দিয়ে সাধারণভাবে যেখানে যেখানে পরীক্ষা দিতে পারবে —
-                  </p>
-                </div>
-              )}
-
-              {result && (
-                <>
-                  <div className="gc-summary">
-                    <div className="gc-summary-card yes">
-                      <div className="gc-summary-num">{toBn(result.yesCount)}</div>
-                      <div className="gc-summary-label">টা জায়গায় পরীক্ষা দিতে পারবে</div>
+                <div className="gc-results">
+                  <div className="gc-score-box">
+                    <div className="gc-score-text">
+                      <div className="gc-score-title">তোমার SSC + HSC মোট GPA</div>
+                      <div className="gc-score-sub">
+                        {toBn(result.yesCount)}টা জায়গায় যোগ্য · {toBn(result.noCount)}টা জায়গায় যোগ্য নন
+                      </div>
                     </div>
-                    <div className="gc-summary-card no">
-                      <div className="gc-summary-num">{toBn(result.noCount)}</div>
-                      <div className="gc-summary-label">টা জায়গায় পরীক্ষা দিতে পারবে না</div>
+                    <div className="gc-score-num">
+                      {(parseFloat(ssc) + parseFloat(hsc)).toLocaleString("bn-BD", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                     </div>
                   </div>
 
-                  {result.unknownCount > 0 && (
-                    <div className="gc-unknown-note">
-                      {toBn(result.unknownCount)}টা জায়গার জন্য উপরের বিষয়ভিত্তিক GPA লাগবে — ওগুলো
-                      বসালে এখানে পারবে/পারবে না দেখাবে, আপাতত কোনো কার্ডে গোনা হয়নি।
+                  {!result.hasSubjects && (
+                    <div className="gc-note">
+                      <strong>নোট:</strong> তুমি শুধু SSC আর HSC-র GPA দিয়েছ, তাই ইঞ্জিনিয়ারিং ও
+                      মেডিকেলের ফলাফল দেখানো হয়নি। বাকি বিষয়ের (Physics, Chemistry, Higher Math,
+                      Biology, English) GPA বসালে তখনই ইঞ্জিনিয়ারিং ও মেডিকেল দেখাবে।
                     </div>
                   )}
 
-                  <div className="gc-table-heading yes">যেখানে যেখানে পরীক্ষা দিতে পারবে</div>
-                  <ResultTable
-                    emptyText="কোনোটাতে নেই"
-                    columns={[
-                      { title: "ভার্সিটি", items: result.versity.filter((u) => u.status !== "no") },
-                      { title: "ইঞ্জিনিয়ারিং", items: result.engineering.filter((u) => u.status !== "no") },
-                      { title: "মেডিকেল", items: result.medical.filter((u) => u.status !== "no") },
-                    ]}
-                  />
-
-                  {result.noCount > 0 && (
-                    <>
-                      <div className="gc-table-heading no">যেখানে যেখানে পরীক্ষা দিতে পারবে না</div>
-                      <ResultTable
-                        emptyText="সবগুলোতে পারবে"
-                        columns={[
-                          { title: "ভার্সিটি", items: result.versity.filter((u) => u.status === "no") },
-                          { title: "ইঞ্জিনিয়ারিং", items: result.engineering.filter((u) => u.status === "no") },
-                          { title: "মেডিকেল", items: result.medical.filter((u) => u.status === "no") },
-                        ]}
-                      />
-                    </>
+                  {result.unknownCount > 0 && (
+                    <div className="gc-unknown-note">
+                      {toBn(result.unknownCount)}টা জায়গার জন্য বিষয়ভিত্তিক GPA লাগবে — ওগুলো বসালে
+                      যোগ্য কি না বলে দেওয়া যাবে।
+                    </div>
                   )}
-                </>
+
+                  {SECTIONS.filter((s) => result[s.key].length > 0).map((s) => (
+                    <ResultSection key={s.key} title={s.title} sub={s.sub} items={result[s.key]} />
+                  ))}
+                </div>
               )}
 
               {result && <GpaScaleChart />}
