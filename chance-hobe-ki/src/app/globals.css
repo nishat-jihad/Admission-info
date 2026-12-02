@@ -1124,9 +1124,14 @@ nav.nav-links a.nav-icon-link.active .nav-label {
 @media (max-width: 900px) {
   .general-check-layout {
     flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
   .general-check-main {
+    flex: 0 0 auto;
+    width: 100%;
     max-width: 100%;
+    min-width: 0;
   }
   .general-check-about {
     display: none;
@@ -2696,135 +2701,155 @@ nav.uni-nav:hover::-webkit-scrollbar-thumb {
   }
 }
 
-.gc-table-heading {
-  margin: 22px 0 10px;
-  font-size: 16px;
-  font-weight: 800;
+/* ---------- GENERAL CHECK: ফলাফল — ভার্সিটি অনুযায়ী আলাদা কার্ড ---------- */
+.gc-results {
+  margin-top: 8px;
 }
-.gc-table-heading.yes {
-  color: var(--green-dark);
-}
-.gc-table-heading.no {
-  color: var(--red);
-}
-
-/* ---------- GENERAL CHECK: একটাই table — বাঁয়ে ভার্সিটি/ইঞ্জিনিয়ারিং/মেডিকেল, ডানে তাদের তালিকা ---------- */
-.gct {
-  background: #fff;
-  border: 2px solid var(--black);
-  border-radius: 14px;
-  box-shadow: var(--shadow-hard);
-  overflow: hidden;
-}
-.gct-col {
-  display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
-  border-bottom: 2px solid var(--black);
-  overflow: hidden;
-}
-.gct-col:last-child {
-  border-bottom: none;
-}
-.gct-head {
+.gc-score-box {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 14px 10px;
-  text-align: center;
-  font-size: 15.5px;
+  justify-content: space-between;
+  gap: 14px;
+  background: #e9f7ef;
+  border: 1.5px solid #b9e2c8;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.gc-score-title {
+  font-size: 15px;
   font-weight: 800;
-  color: var(--blue);
-  background: #eaf0ff;
-  border-right: 2px solid var(--black);
+  color: var(--black);
 }
-.gct-items {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  margin: 0 -1.5px -1.5px 0;
+.gc-score-sub {
+  margin-top: 3px;
+  font-size: 13px;
+  color: #555;
 }
-.gct-row {
-  flex: 0 0 33.3333%;
-  box-sizing: border-box;
+.gc-score-num {
+  font-size: clamp(28px, 7vw, 36px);
+  font-weight: 800;
+  color: var(--green-dark);
+  line-height: 1;
+  white-space: nowrap;
+}
+.gc-note {
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #7a5a00;
+  background: #fff7e0;
+  border: 1.5px solid #ffe6a3;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.gc-section {
+  margin-top: 26px;
+}
+.gc-section-title {
+  font-family: "SolaimanLipi", "Nirmala UI", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--black);
+  margin: 0;
+}
+.gc-section-sub {
+  margin: 4px 0 14px;
+  font-size: 13.5px;
+  color: #666;
+}
+.gc-card-list {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 7px;
-  padding: 14px 14px;
-  border-right: 1.5px solid #cfcfcf;
-  border-bottom: 1.5px solid #cfcfcf;
+  gap: 12px;
 }
-.gct-name {
-  font-size: 14.5px;
+.gc-card {
+  background: #fff;
+  border: 1.5px solid #d6e9de;
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.gc-card.no {
+  border-color: #f3cfcf;
+}
+.gc-card.unknown {
+  border-color: #e2e2e2;
+}
+.gc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gc-card-info {
+  min-width: 0;
+}
+.gc-card-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--black);
+}
+.gc-card-full {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #666;
+  line-height: 1.5;
+}
+.gc-card-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.gct-name:hover {
+.gc-card-link:hover {
   color: var(--blue-dark);
 }
-.gct-badge.unknown {
+.gc-badge {
+  flex: 0 0 auto;
   display: inline-block;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 3px 10px;
+  line-height: 1;
+  padding: 7px 12px;
   border-radius: 999px;
-  background: #ececec;
+  color: #fff;
+  white-space: nowrap;
+}
+.gc-badge.yes {
+  background: #1f9d55;
+}
+.gc-badge.no {
+  background: #d93025;
+}
+.gc-badge.unknown {
+  background: #8a8a8a;
+}
+.gc-reasons {
+  margin: 12px 0 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #333;
+}
+.gc-card-hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
   color: #666;
 }
-.gct-empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  font-size: 13.5px;
-  color: #777;
-  text-align: center;
-}
-/* মোবাইল: তিন কলাম পাশাপাশি (ভার্সিটি | ইঞ্জিনিয়ারিং | মেডিকেল), প্রতিটার নিচে নিচে নাম */
-@media (max-width: 760px) {
-  .gct {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 420px) {
+  .gc-card {
+    padding: 14px;
   }
-  .gct-col {
-    display: block;
-    border-bottom: none;
-    border-right: 2px solid var(--black);
-  }
-  .gct-col:last-child {
-    border-right: none;
-  }
-  .gct-head {
-    border-right: none;
-    border-bottom: 2px solid var(--black);
-    padding: 11px 4px;
-    font-size: 13px;
-  }
-  .gct-items {
-    display: block;
-    margin: 0;
-  }
-  .gct-row {
-    padding: 12px 8px;
-    border-right: none;
-    border-bottom: 1.5px solid #cfcfcf;
-  }
-  .gct-row:last-child {
-    border-bottom: none;
-  }
-  .gct-name {
-    font-size: 12.5px;
-    word-break: break-word;
-  }
-  .gct-badge.unknown {
-    font-size: 10.5px;
-    padding: 2px 7px;
-  }
-  .gct-empty {
-    font-size: 12px;
-    padding: 14px 6px;
+  .gc-card-name {
+    font-size: 16px;
   }
 }
