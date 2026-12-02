@@ -160,7 +160,7 @@ function buildChecks(id, v) {
   return checks;
 }
 
-// "যোগ্য নন" হলে কেন যোগ্য নন — শর্ত ধরে ধরে বাংলায়
+// "যোগ্য নয়" হলে কেন যোগ্য নয় — শর্ত ধরে ধরে বাংলায়
 function failReasons(id, vals) {
   const { opt } = fillValues(vals);
   const reasons = buildChecks(id, opt)
