@@ -6,44 +6,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { runGeneralCheck } from "@/lib/generalCheck";
 
-const GPA_SCALE = [
-  { marks: "80-100", grade: "A+", points: "5.00" },
-  { marks: "70-79", grade: "A", points: "4.00" },
-  { marks: "60-69", grade: "A-", points: "3.50" },
-  { marks: "50-59", grade: "B", points: "3.00" },
-  { marks: "40-49", grade: "C", points: "2.00" },
-  { marks: "33-39", grade: "D", points: "1.00" },
-  { marks: "0-32", grade: "F", points: "0.00" },
-];
-
-function GpaScaleChart() {
-  return (
-    <>
-      <div className="gpa-scale-block">
-        <div className="grading-panel-title">GPA Scale</div>
-        <table className="grading-table">
-          <thead>
-            <tr>
-              <th>Marks (%)</th>
-              <th>Grade</th>
-              <th>Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            {GPA_SCALE.map((row) => (
-              <tr key={row.grade}>
-                <td>{row.marks}</td>
-                <td>{row.grade}</td>
-                <td>{row.points}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </>
-  );
-}
-
 const SUBJECT_FIELDS = [
   { key: "phy", label: "Physics" },
   { key: "chem", label: "Chemistry" },
@@ -60,9 +22,7 @@ const SECTIONS = [
   { key: "medical", title: "মেডিকেল", sub: "মেডিকেল ও ডেন্টাল ভর্তির আবেদনযোগ্যতা" },
 ];
 
-const STATUS_ORDER = { yes: 0, unknown: 1, no: 2 };
-
-// প্রতিটি ভার্সিটির আলাদা বক্স: নাম, নামের নিচে আন্ডারলাইন লিংক, ডানে যোগ্য/যোগ্য নন ব্যাজ
+// প্রতিটি ভার্সিটির আলাদা বক্স: নাম, নামের নিচে আন্ডারলাইন লিংক, ডানে যোগ্য/যোগ্য নয় ব্যাজ
 function UniResultCard({ u }) {
   return (
     <article className={`gc-card ${u.status}`}>
@@ -75,8 +35,7 @@ function UniResultCard({ u }) {
           </Link>
         </div>
         {u.status === "yes" && <span className="gc-badge yes">যোগ্য</span>}
-        {u.status === "no" && <span className="gc-badge no">যোগ্য নন</span>}
-        {u.status === "unknown" && <span className="gc-badge unknown">GPA লাগবে</span>}
+        {u.status === "no" && <span className="gc-badge no">যোগ্য নয়</span>}
       </div>
 
       {u.status === "no" && (
@@ -86,23 +45,17 @@ function UniResultCard({ u }) {
           ))}
         </ul>
       )}
-      {u.status === "unknown" && (
-        <p className="gc-card-hint">
-          এটা বলতে HSC-র {u.needs.join(", ")} এর GPA লাগবে — উপরে বসালে যোগ্য কি না দেখাবে।
-        </p>
-      )}
     </article>
   );
 }
 
 function ResultSection({ title, sub, items }) {
-  const sorted = [...items].sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
   return (
     <section className="gc-section">
       <h3 className="gc-section-title">{title}</h3>
       <p className="gc-section-sub">{sub}</p>
       <div className="gc-card-list">
-        {sorted.map((u) => (
+        {items.map((u) => (
           <UniResultCard u={u} key={u.id} />
         ))}
       </div>
@@ -116,6 +69,7 @@ export default function GeneralCheckPage() {
   const [subjects, setSubjects] = useState({ phy: "", chem: "", hm: "", bio: "", eng: "" });
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [tab, setTab] = useState("yes"); // "yes" = যোগ্য, "no" = যোগ্য নয়
 
   // GPA বাস্তবে কখনো 5 এর বেশি হয় না, তাই টাইপ করার সময়ই 5 এর বেশি হলে আটকে দেওয়া হচ্ছে
   function handleGpaChange(setter, raw) {
@@ -158,8 +112,21 @@ export default function GeneralCheckPage() {
       if (!isNaN(n)) subjectVals[key] = n;
     });
 
+    setTab("yes");
     setResult(runGeneralCheck({ ssc: sscVal, hsc: hscVal, subjects: subjectVals }));
   }
+
+  const unknownNames = result
+    ? [...result.versity, ...result.engineering, ...result.medical]
+        .filter((u) => u.status === "unknown")
+        .map((u) => u.name)
+    : [];
+  const visibleSections = result
+    ? SECTIONS.map((sec) => ({
+        ...sec,
+        items: result[sec.key].filter((u) => u.status === tab),
+      })).filter((sec) => sec.items.length > 0)
+    : [];
 
   return (
     <>
@@ -240,16 +207,12 @@ export default function GeneralCheckPage() {
                 </button>
               </div>
 
-              {!result && <GpaScaleChart />}
-
               {result && (
                 <div className="gc-results">
                   <div className="gc-score-box">
                     <div className="gc-score-text">
                       <div className="gc-score-title">তোমার SSC + HSC মোট GPA</div>
-                      <div className="gc-score-sub">
-                        {toBn(result.yesCount)}টা জায়গায় যোগ্য · {toBn(result.noCount)}টা জায়গায় যোগ্য নন
-                      </div>
+                      <div className="gc-score-sub">১০.০০-এর মধ্যে</div>
                     </div>
                     <div className="gc-score-num">
                       {(parseFloat(ssc) + parseFloat(hsc)).toLocaleString("bn-BD", {
@@ -257,6 +220,27 @@ export default function GeneralCheckPage() {
                         maximumFractionDigits: 2,
                       })}
                     </div>
+                  </div>
+
+                  <div className="gc-tabs">
+                    <button
+                      type="button"
+                      className={`gc-tab yes${tab === "yes" ? " active" : ""}`}
+                      aria-pressed={tab === "yes"}
+                      onClick={() => setTab("yes")}
+                    >
+                      <span className="gc-tab-num">{toBn(result.yesCount)}</span>
+                      <span className="gc-tab-label">টা জায়গায় যোগ্য</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`gc-tab no${tab === "no" ? " active" : ""}`}
+                      aria-pressed={tab === "no"}
+                      onClick={() => setTab("no")}
+                    >
+                      <span className="gc-tab-num">{toBn(result.noCount)}</span>
+                      <span className="gc-tab-label">টা জায়গায় যোগ্য নয়</span>
+                    </button>
                   </div>
 
                   {!result.hasSubjects && (
@@ -267,20 +251,24 @@ export default function GeneralCheckPage() {
                     </div>
                   )}
 
-                  {result.unknownCount > 0 && (
+                  {unknownNames.length > 0 && (
                     <div className="gc-unknown-note">
-                      {toBn(result.unknownCount)}টা জায়গার জন্য বিষয়ভিত্তিক GPA লাগবে — ওগুলো বসালে
-                      যোগ্য কি না বলে দেওয়া যাবে।
+                      {unknownNames.join(", ")} — এগুলোর জন্য বিষয়ভিত্তিক GPA লাগবে, তাই আপাতত যোগ্য বা
+                      যোগ্য নয় কোনোটাতেই গোনা হয়নি। উপরে বিষয়ের GPA বসালে বলে দেওয়া যাবে।
                     </div>
                   )}
 
-                  {SECTIONS.filter((s) => result[s.key].length > 0).map((s) => (
-                    <ResultSection key={s.key} title={s.title} sub={s.sub} items={result[s.key]} />
+                  {visibleSections.map((sec) => (
+                    <ResultSection key={sec.key} title={sec.title} sub={sec.sub} items={sec.items} />
                   ))}
+                  {visibleSections.length === 0 && (
+                    <div className="gc-empty">
+                      {tab === "yes" ? "কোথাও যোগ্য হওনি।" : "সবগুলোতেই যোগ্য — কোথাও বাদ পড়োনি।"}
+                    </div>
+                  )}
                 </div>
               )}
 
-              {result && <GpaScaleChart />}
             </div>
 
             <aside className="general-check-about">
