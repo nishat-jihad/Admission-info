@@ -150,8 +150,8 @@ export const examDates = [
     universityName: "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি (মিস্ট)",
     shortName: "MIST",
     category: "engineering",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
+    applicationStart: "21 ডিসেম্বর",
+    applicationEnd: "14 জানুয়ারি",
     schedule: [{ unit: "ভর্তি পরীক্ষা", date: "5-6 ফেব্রুয়ারি" }],
   },
   {
