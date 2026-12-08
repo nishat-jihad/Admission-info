@@ -606,8 +606,8 @@ export const updates = [
     universityId: "mist",
     universityName: "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি (MIST)",
     category: "engineering",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
+    applicationStart: "২১ ডিসেম্বর ২০২৬",
+    applicationEnd: "১৪ জানুয়ারি ২০২৭",
     schedule: [
       { unit: "ভর্তি পরীক্ষা", date: "৫ ও ৬ ফেব্রুয়ারি" },
     ],
