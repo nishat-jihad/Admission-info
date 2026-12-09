@@ -19,10 +19,9 @@ import { engineeringUniIds, medicalUniIds } from "@/data/generalCriteria";
  * দেখানো হয় না — `hasSubjects: false` ফেরত আসে এবং ওই দুই তালিকা খালি থাকে।
  */
 
-// CU-এর শর্ত: উচ্চতর গণিত/জীববিজ্ঞানের যেকোনো একটিতে ন্যূনতম ৩.৫০ (ভার্সিটির eligibilityText অনুযায়ী)
-const EXTRA_RULES = {
-  cu: (v) => Math.max(v.hm || 0, v.bio || 0) >= 3.5,
-};
+// বিশেষ বাড়তি শর্ত (এখন কোনো ভার্সিটির নেই)। CU-এর ২০২৬-২৭ সার্কুলারে আগের "উচ্চতর গণিত/জীববিজ্ঞানে ৩.৫০" শর্ত
+// নেই — A ইউনিটে বিভাগভেদে আলাদা শর্ত, তাই সাধারণ চেকে শুধু SSC, HSC ও মোট জিপিএ ধরা হয়।
+const EXTRA_RULES = {};
 
 // মেডিকেল কলাম: শুধু MBBS আর AFMC
 const DISPLAY_NAMES = {
@@ -154,9 +153,6 @@ function buildChecks(id, v) {
       combined(c.minCombined);
   }
 
-  if (id === "cu") {
-    add("HSC উচ্চতর গণিত বা জীববিজ্ঞানের যেকোনো একটিতে", Math.max(v.hm || 0, v.bio || 0), 3.5, ["hm", "bio"]);
-  }
   return checks;
 }
 
