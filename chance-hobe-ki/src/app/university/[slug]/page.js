@@ -128,7 +128,18 @@ export default function UniversityDetailPage({ params }) {
   if (!uni) notFound();
 
   const maxCount = uni.subjects ? Math.max(...uni.subjects.map((s) => s.count)) : 0;
-  const examDate = updates.find((u) => u.universityId === params.slug);
+  const rawExamDate = updates.find((u) => u.universityId === params.slug);
+  // বিস্তারিত পেজে শুধু ওই পেজের ইউনিটের তথ্য দেখানোর জন্য (যেমন CU-এর পেজ শুধু A ইউনিটের):
+  //   detailSchedule / detailNotes — থাকলে পেজে সেটা দেখায়, না থাকলে schedule / notes।
+  //   extraTables-এর কোনো টেবিলে hideOnDetail: true থাকলে সেটা শুধু /updates-এ দেখায়।
+  const examDate = rawExamDate
+    ? {
+        ...rawExamDate,
+        schedule: rawExamDate.detailSchedule || rawExamDate.schedule,
+        notes: rawExamDate.detailNotes || rawExamDate.notes,
+        extraTables: (rawExamDate.extraTables || []).filter((t) => !t.hideOnDetail),
+      }
+    : undefined;
 
   const SITE = "https://admissioninfo.vercel.app";
   const breadcrumbLd = {
