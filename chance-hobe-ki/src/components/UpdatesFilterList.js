@@ -66,6 +66,7 @@ const EXTRA_ALIASES = {
   buet: "bangladesh university of engineering and technology",
   butex: "bangladesh textile university bangladesh university of textiles",
   medical: "medical mbbs government medical college dental college dhaka medical",
+  afmc: "afmc amc armed forces medical college army medical college navy medical college chattogram",
 };
 
 // Generic words added to every update so a search like "exam date",
