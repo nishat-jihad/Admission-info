@@ -65,6 +65,34 @@ export const updates = [
     sourcePdf: "/docs/MBBS-BDS-Admission-2026-27-Circular.pdf",
   },
   {
+    id: "afmc-2026-27-schedule",
+    title: "২০২৬-২৭ শিক্ষাবর্ষের AFMC, আর্মি ও নেভি মেডিকেল কলেজ ভর্তি বিজ্ঞপ্তি প্রকাশ: পরীক্ষা ১৫ জানুয়ারি",
+    universityId: "afmc",
+    universityName: "AFMC, আর্মি ও নেভি মেডিকেল কলেজ",
+    category: "medical",
+    applicationStart: "২৯ নভেম্বর ২০২৬, দুপুর ১২টা",
+    applicationEnd: "৪ জানুয়ারি ২০২৭, রাত ১১:৫৯টা",
+    schedule: [
+      { unit: "ভর্তি পরীক্ষা", date: "১৫ জানুয়ারি ২০২৭, শুক্রবার", time: "সকাল ১০:০০টা থেকে ১১:১৫টা" },
+    ],
+    extraTables: [
+      {
+        title: "গুরুত্বপূর্ণ তারিখ ও আবেদন ফি",
+        headers: ["বিষয়", "তথ্য"],
+        rows: [
+          ["আবেদন শুরু", "২৯ নভেম্বর ২০২৬, দুপুর ১২:০০টা"],
+          ["আবেদনের শেষ সময়", "৪ জানুয়ারি ২০২৭, রাত ১১:৫৯টা"],
+          ["ভর্তি পরীক্ষা", "১৫ জানুয়ারি ২০২৭, সকাল ১০:০০টা থেকে ১১:১৫টা"],
+          ["আবেদন ফি", "১,০০০ টাকা (অফেরতযোগ্য, শুধু প্রি-পেইড টেলিটক সিমের মাধ্যমে)"],
+        ],
+      },
+    ],
+    notes: [
+      "আবেদন শুধু অনলাইনে — afmc.teletalk.com.bd।",
+      "আবেদন করার পর ২৪ ঘণ্টার মধ্যে প্রবেশপত্র ডাউনলোড করে রঙিন প্রিন্ট নিতে হবে।",
+    ],
+  },
+  {
     id: "ju-a-2026-27-schedule",
     title: "২০২৬-২৭ সেশনের ভর্তি পরীক্ষার সম্ভাব্য সময়সূচি, আবেদন ফি ও প্রবেশপত্র ডাউনলোডের তারিখ (A ইউনিট)",
     universityId: "ju_a",
@@ -557,8 +585,8 @@ export const updates = [
     universityId: "bup",
     universityName: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)",
     category: "versity",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
+    applicationStart: "১ ডিসেম্বর ২০২৬",
+    applicationEnd: "৫ জানুয়ারি ২০২৭",
     schedule: [
       { unit: "FBS", date: "০১ ও ০৯ জানুয়ারি" },
       { unit: "FASS", date: "০২ জানুয়ারি" },
@@ -575,8 +603,8 @@ export const updates = [
     universityId: "ku_a",
     universityName: "খুলনা বিশ্ববিদ্যালয় (খুবি)",
     category: "versity",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
+    applicationStart: "১০ ডিসেম্বর ২০২৬",
+    applicationEnd: "১০ জানুয়ারি ২০২৭",
     schedule: [
       { unit: "'এ' ও 'বি' ইউনিট", date: "০৪ ফেব্রুয়ারি" },
       { unit: "'সি' ও 'ডি' ইউনিট", date: "০৫ ফেব্রুয়ারি" },
@@ -685,10 +713,10 @@ export const updates = [
     universityId: "ruet",
     universityName: "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (RUET)",
     category: "engineering",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
+    applicationStart: "১২ ডিসেম্বর ২০২৬, সকাল ১০টা",
+    applicationEnd: "৭ জানুয়ারি ২০২৭, বিকাল ৫টা",
     schedule: [
-      { unit: "ভর্তি পরীক্ষা (সম্ভাব্য তারিখ)", date: "১৪ জানুয়ারি", tentative: true },
+      { unit: "ভর্তি পরীক্ষা", date: "২৮ জানুয়ারি ২০২৭, বৃহস্পতিবার", time: "সকাল ৯:৩০টা থেকে দুপুর ১২:০০টা" },
       { unit: "পরীক্ষার কেন্দ্র", date: "রুয়েট ও বুয়েট" },
     ],
   },
@@ -798,8 +826,8 @@ export const updates = [
     universityId: "butex",
     universityName: "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয় (BUTex)",
     category: "engineering",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
+    applicationStart: "১০ ডিসেম্বর ২০২৬",
+    applicationEnd: "১০ জানুয়ারি ২০২৭, রাত ১১:৫৯টা",
     schedule: [
       { unit: "ভর্তি পরীক্ষা", date: "২৯ জানুয়ারি" },
     ],
