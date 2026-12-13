@@ -178,6 +178,16 @@ export const APPLY_LINKS = {
   medical: "https://dgme.teletalk.com.bd/",
   // চবি: আবেদন শুরু ১০ ডিসেম্বর ২০২৬ বিকাল ৪টা, শেষ ১০ জানুয়ারি ২০২৭ রাত ১১:৫৯ (পপআপ এই সময়সীমার মধ্যেই আসবে)
   cu: "https://admission.cu.ac.bd/",
+  // AFMC, আর্মি ও নেভি মেডিকেল: আবেদন শুরু ২৯ নভেম্বর ২০২৬ দুপুর ১২টা, শেষ ৪ জানুয়ারি ২০২৭ রাত ১১:৫৯টা
+  afmc: "https://afmc.teletalk.com.bd/",
+  // BUP: আবেদন ১ ডিসেম্বর ২০২৬ – ৫ জানুয়ারি ২০২৭
+  bup: "https://admission.bup.edu.bd/Admission/Home",
+  // RUET: আবেদন ১২ ডিসেম্বর ২০২৬ সকাল ১০টা – ৭ জানুয়ারি ২০২৭ বিকাল ৫টা (অফিশিয়াল সাইট admission.ruet.ac.bd)
+  ruet: "https://admission.ruet.ac.bd/",
+  // খুবি: আবেদন ১০ ডিসেম্বর ২০২৬ – ১০ জানুয়ারি ২০২৭ (ku_a-র লিংকেই পুরো খুবির আবেদন)
+  ku_a: "https://admission.ku.ac.bd/",
+  // BUTEX: আবেদন ১০ ডিসেম্বর ২০২৬ – ১০ জানুয়ারি ২০২৭ রাত ১১:৫৯টা (Teletalk-এর মাধ্যমে)
+  butex: "http://but.teletalk.com.bd/",
 };
 
 // কোন সারির ইউনিটের জন্য বিস্তারিত পেজ (/university/[slug]) আছে, সেটা ঠিক করার নিয়ম।
