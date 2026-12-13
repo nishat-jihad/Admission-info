@@ -134,8 +134,8 @@ export const examDates = [
     universityName: "কুমিল্লা বিশ্ববিদ্যালয় (কুবি)",
     shortName: "CoU",
     category: "university",
-    applicationStart: "15 নভেম্বর",
-    applicationEnd: "10 ডিসেম্বর",
+    applicationStart: "15 ডিসেম্বর",
+    applicationEnd: "31 ডিসেম্বর",
     schedule: [
       { unit: "A", date: "5 ফেব্রুয়ারি" },
       { unit: "B", date: "6 ফেব্রুয়ারি" },
