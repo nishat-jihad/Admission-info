@@ -21,7 +21,8 @@ export const generalCriteria = {
   bup: { name: "BUP (FST)", minSsc: 3.5, minHsc: 3.5, minCombined: 9.0 },
   du: { name: "Dhaka University", minSsc: 3.5, minHsc: 3.5, minCombined: 8.0 },
   jnu: { name: "Jagannath University", minSsc: 3.25, minHsc: 3.25, minCombined: 7.5 },
-  cou: { name: "Comilla University", minSsc: 3.0, minHsc: 3.0, minCombined: 7.0 },
+  // কুবি ২০২৬-২৭ বিজ্ঞপ্তি, A ইউনিট (বিজ্ঞান): SSC ও HSC প্রতিটিতে ৩.০০ সহ মোট ৬.৫০।
+  cou: { name: "Comilla University", minSsc: 3.0, minHsc: 3.0, minCombined: 6.5 },
   // JU ২০২৬-২৭ সার্কুলার: A ইউনিট — প্রতিটিতে ৩.৫০ সহ মোট ৭.৫০।
   ju_a: { name: "JU (A Unit)", minSsc: 3.5, minHsc: 3.5, minCombined: 7.5 },
   // JU ২০২৬-২৭ সার্কুলার: D ইউনিট — প্রতিটিতে ৩.৫০ সহ মোট ৮.০০।
