@@ -107,7 +107,10 @@ export default function RootLayout({ children }) {
         b.shortName,
       applyUrl: b.applyUrl,
       application: b.application,
-    }));
+    }))
+    // সবচেয়ে নতুন আবেদন শুরু হওয়া ভার্সিটি সবার উপরে (আজ শুরু হওয়া কুবি তাই একদম টপে)।
+    // শেষ হয়ে গেলে ApplyPopup নিজেই (getApplicationStatus) তাকে তালিকা থেকে বাদ দেয়।
+    .sort((a, b) => (b.application.startAt ?? 0) - (a.application.startAt ?? 0));
 
   return (
     <html lang="bn" className={IS_APP ? "is-app" : undefined}>
