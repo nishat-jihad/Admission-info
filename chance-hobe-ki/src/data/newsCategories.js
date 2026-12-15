@@ -24,6 +24,8 @@ export const CATEGORIES = [
 ];
 
 export const NEWS_CATEGORIES = {
+  "cou-admission-2026-27-apply-15-december-exam-5-february": ["সার্কুলার", "ভার্সিটি", "পরীক্ষা"],
+  "cu-admission-2026-27-apply-10-december-exam-29-january": ["সার্কুলার", "ভার্সিটি", "পরীক্ষা"],
   "agri-cluster-admission-2026-27-3795-seats-apply-25-november-exam-2-january": ["কৃষি গুচ্ছ", "গুচ্ছ", "সার্কুলার", "ভার্সিটি", "পরীক্ষা"],
   "medical-admission-2026-27-apply-25-november-exam-18-december": ["মেডিকেল", "সার্কুলার", "পরীক্ষা"],
   "buet-admission-2026-27-1305-seats-apply-1-december-exam-1-february": ["সার্কুলার", "ইঞ্জিনিয়ারিং", "ভার্সিটি", "পরীক্ষা"],
