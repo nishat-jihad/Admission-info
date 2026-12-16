@@ -98,8 +98,6 @@ export default function RootLayout({ children }) {
   // কোনটার আবেদন এখন চলছে সেটা ব্রাউজারে বর্তমান সময় দেখে ঠিক হয়।
   const seen = new Set();
   const applyItems = buildAdmissionCalendar({ updates, examDates })
-    // GST গুচ্ছ পপআপে দেখানো হবে না (Apply বাটন ও ক্যালেন্ডার আগের মতোই থাকবে)।
-    .filter((b) => b.universityId !== "gst")
     .filter((b) => b.applyUrl && !seen.has(b.universityId) && seen.add(b.universityId))
     .map((b) => ({
       id: b.universityId,
@@ -110,7 +108,7 @@ export default function RootLayout({ children }) {
       applyUrl: b.applyUrl,
       application: b.application,
     }))
-    // সবচেয়ে নতুন আবেদন শুরু হওয়া ভার্সিটি সবার উপরে (আজ শুরু হওয়া কুবি তাই একদম টপে)।
+    // সবচেয়ে নতুন আবেদন শুরু হওয়া ভার্সিটি সবার উপরে।
     // শেষ হয়ে গেলে ApplyPopup নিজেই (getApplicationStatus) তাকে তালিকা থেকে বাদ দেয়।
     .sort((a, b) => (b.application.startAt ?? 0) - (a.application.startAt ?? 0));
 
