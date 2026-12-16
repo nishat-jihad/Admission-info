@@ -290,7 +290,7 @@ export default function GeneralCheckPage() {
               <ul>
                 <li>SUST — SSC+HSC মোট GPA ৬.৫০ হলেই আবেদন করা যায়</li>
                 <li>Comilla University — মোট GPA ৫.৫০ (B/C ইউনিট, মানবিক/ব্যবসায় শিক্ষা); A ইউনিট (বিজ্ঞান) ৬.৫০</li>
-                <li>GST গুচ্ছ (২০টি বিশ্ববিদ্যালয়) — মোট GPA ৭.০০</li>
+                <li>GST গুচ্ছ (২৩টি বিশ্ববিদ্যালয়) — A ইউনিট (বিজ্ঞান) মোট GPA ৬.৫০; B/C ইউনিট ৬.০০</li>
                 <li>Jagannath University — মোট GPA ৭.৫০</li>
                 <li>HSTU — মোট GPA ৭.৫০</li>
               </ul>

@@ -7,6 +7,7 @@ import { checkEligibility } from "@/lib/eligibility";
 export default function EligibilityCalculator({ id, uni }) {
   const [values, setValues] = useState({});
   const [result, setResult] = useState(null);
+  const [unit, setUnit] = useState("A");
 
   const fieldRows = uni.fields.length > 2 ? [uni.fields.slice(0, 2), uni.fields.slice(2)] : [uni.fields];
 
@@ -39,7 +40,7 @@ export default function EligibilityCalculator({ id, uni }) {
     uni.fields.forEach((f) => {
       vals[f] = parseFloat(values[f]) || 0;
     });
-    const eligible = checkEligibility(id, vals, {});
+    const eligible = checkEligibility(id, vals, { unit });
 
     let msg = eligible
       ? `তোমার GPA অনুযায়ী তুমি ${uni.name} এ পরীক্ষা দেওয়ার যোগ্যতা রাখো।`
@@ -87,6 +88,11 @@ export default function EligibilityCalculator({ id, uni }) {
       }
     }
 
+    // GST: বাছাই করা ইউনিটের নাম ফলাফলে দেখানো হয়
+    if (uni.calc.units) {
+      msg = `${uni.calc.units[unit].label}: ${msg}`;
+    }
+
     if (uni.extraNote) {
       const en = uni.extraNote;
       const rawVal = (values[en.field] || "").toString().trim();
@@ -108,6 +114,26 @@ export default function EligibilityCalculator({ id, uni }) {
         <div className="calc-sub">
           তোমার GPA বসিয়ে দেখো {uni.name} এ পরীক্ষা দেওয়ার যোগ্যতা আছে কিনা
         </div>
+
+        {uni.calc.units && (
+          <div className="field">
+            <label htmlFor="f_unit">ইউনিট</label>
+            <select
+              id="f_unit"
+              value={unit}
+              onChange={(e) => {
+                setUnit(e.target.value);
+                setResult(null);
+              }}
+            >
+              {Object.entries(uni.calc.units).map(([key, u]) => (
+                <option value={key} key={key}>
+                  {u.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <div className="calc-fields">
           {fieldRows.map((row, i) => (
@@ -167,7 +193,7 @@ export default function EligibilityCalculator({ id, uni }) {
         <div className="circular-update-note" style={{ color: "var(--green-dark)" }}>
           এই তথ্য ২০২৬ সালের সার্কুলার অনুযায়ী আপডেট করা হয়েছে।
         </div>
-      ) : id === "jnu" || id === "krishi" || id === "cu" || id === "cou" ? (
+      ) : id === "jnu" || id === "krishi" || id === "cu" || id === "cou" || id === "gst" ? (
         <div className="circular-update-note" style={{ color: "var(--green-dark)" }}>
           এই তথ্য ২০২৬ সালের সার্কুলার অনুযায়ী আপডেট করা হয়েছে।
         </div>

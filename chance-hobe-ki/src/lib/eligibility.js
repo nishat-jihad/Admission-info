@@ -91,6 +91,12 @@ export function checkEligibility(uniId, vals, opts = {}) {
     );
   }
 
+  if (uniId === "gst") {
+    // ২০২৬-২৭: ইউনিটভেদে আলাদা শর্ত (না দিলে A ইউনিট)
+    const u = c.units[opts.unit || "A"];
+    return (vals.ssc || 0) >= u.minSsc && (vals.hsc || 0) >= u.minHsc && combined >= u.minCombined;
+  }
+
   // Generic path: du, jnu, ju_a, ju_d, mist, cou, ku_a, ku_b, bup, gst, krishi
   // — enforce whichever min fields this uni's calc object defines.
   let ok = true;

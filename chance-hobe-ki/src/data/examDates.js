@@ -22,8 +22,8 @@ export const examDates = [
     universityName: "GST গুচ্ছ",
     shortName: "GST",
     category: "university",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
+    applicationStart: "15 ডিসেম্বর",
+    applicationEnd: "15 জানুয়ারি",
     schedule: [
       { unit: "A", date: "27 মার্চ" },
       { unit: "B", date: "19 মার্চ" },
