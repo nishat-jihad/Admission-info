@@ -98,6 +98,8 @@ export default function RootLayout({ children }) {
   // কোনটার আবেদন এখন চলছে সেটা ব্রাউজারে বর্তমান সময় দেখে ঠিক হয়।
   const seen = new Set();
   const applyItems = buildAdmissionCalendar({ updates, examDates })
+    // GST গুচ্ছ পপআপে দেখানো হবে না (Apply বাটন ও ক্যালেন্ডার আগের মতোই থাকবে)।
+    .filter((b) => b.universityId !== "gst")
     .filter((b) => b.applyUrl && !seen.has(b.universityId) && seen.add(b.universityId))
     .map((b) => ({
       id: b.universityId,
