@@ -158,9 +158,9 @@ export const examDates = [
     universityName: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (শাবিপ্রবি)",
     shortName: "SUST",
     category: "engineering",
-    applicationStart: "শীঘ্রই জানানো হবে",
-    applicationEnd: "শীঘ্রই জানানো হবে",
-    schedule: [{ unit: "A", date: "17-18 জানুয়ারি" }],
+    applicationStart: "20 ডিসেম্বর",
+    applicationEnd: "2 জানুয়ারি",
+    schedule: [{ unit: "A", date: "17 জানুয়ারি" }, { unit: "B", date: "18 জানুয়ারি" }],
   },
   {
     id: "mist",

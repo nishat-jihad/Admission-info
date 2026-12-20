@@ -466,13 +466,13 @@ export const universities = {
     }
   },
   "sust": {
-    "name": "SUST ('A' Unit)",
+    "name": "SUST (A ও B Unit)",
     "fullName": "Shahjalal University of Science and Technology",
     "photo": "/images/sust.jpg",
     "color": "#C1440E",
-    "seats": "৯৮৫ টি",
-    "examTime": "Group-1 (A1): ১ ঘণ্টা ৩০ মিনিট, Group-2 (A2): ১ ঘণ্টা",
-    "examType": "Group-1 (A1): ৮০ নম্বর (MCQ), Group-2 (A2): আর্কিটেকচার ৩০ নম্বর",
+    "seats": "১৭৬৩ টি (১৬৮৬ + সংরক্ষিত ৭৭)",
+    "examTime": "A1 ও B ইউনিট: ১ ঘণ্টা ৩০ মিনিট, A2 (আর্কিটেকচার): ১ ঘণ্টা ৩০ মিনিট + অতিরিক্ত ১ ঘণ্টা",
+    "examType": "MCQ ৮০ নম্বর (A ও B ইউনিট); আর্কিটেকচারে অতিরিক্ত ড্রয়িং ও সাধারণ জ্ঞান ৩০ নম্বর",
     "calcAllowed": true,
     "subjectsHeading": "বিষয়ভিত্তিক নম্বর বণ্টন (Group-1 / A1)",
     "subjects": [
@@ -497,9 +497,9 @@ export const universities = {
         "unit": "নম্বর"
       }
     ],
-    "subjectsNote": "Group-2 (A2): দ্বিতীয় ও স্থাপত্য বিষয়ক সাধারণ জ্ঞান — মোট ৩০ নম্বর, সময়: ১ ঘণ্টা।",
-    "resultFormula": "ভর্তি পরীক্ষায় প্রাপ্ত নম্বর + (SSC GPA × ২) + (HSC GPA × ২) যোগ করে ফলাফল নির্ণয় করা হয়।",
-    "eligibilityText": "SSC ও HSC — উভয় পরীক্ষাতেই ন্যূনতম জিপিএ ৩.০০ থাকতে হবে এবং দুই পরীক্ষা মিলিয়ে সর্বমোট জিপিএ ন্যূনতম ৬.৫০ থাকতে হবে। এছাড়া HSC/সমমান পরীক্ষায় উচ্চতর গণিতে ন্যূনতম জিপিএ ৩.০০ থাকতে হবে।",
+    "subjectsNote": "Group-2 (A2): মূল পরীক্ষার পর ড্রয়িং ও স্থাপত্য বিষয়ক সাধারণ জ্ঞান — ৩০ নম্বর, অতিরিক্ত ১ ঘণ্টা।",
+    "resultFormula": "ভর্তি পরীক্ষার ৮০ নম্বর + (SSC ও HSC মোট GPA × ২) = ২০ নম্বর, মোট ১০০ নম্বরকে ইউনিটের মধ্যে Z-Score প্রমিতকরণ করে মেধা তালিকা হয়।",
+    "eligibilityText": "A ও B উভয় ইউনিটে SSC ও HSC প্রতিটিতে (চতুর্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ এবং দুই পরীক্ষা মিলিয়ে মোট ন্যূনতম ৬.০০ থাকতে হবে। A ইউনিটে HSC/সমমান পরীক্ষায় গণিতে ন্যূনতম জিপিএ ৩.০০ লাগবে। বিজ্ঞান শাখা A ও B দুই ইউনিটেই, মানবিক ও বাণিজ্য শাখা শুধু B ইউনিটে আবেদন করতে পারবে।",
     "website": "https://www.sust.edu",
     "fields": [
       "ssc",
@@ -509,7 +509,7 @@ export const universities = {
     "calc": {
       "minSsc": 3,
       "minHsc": 3,
-      "minCombined": 6.5,
+      "minCombined": 6,
       "minHm": 3
     }
   },
