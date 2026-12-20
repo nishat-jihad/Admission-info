@@ -28,6 +28,9 @@
 // opens the original circular PDF in a new tab.
 // An update can set `sourcePdfs` ([{ label, href }]) to show more than one
 // PDF button (e.g. circular + apply process); each opens in a new tab.
+// PDF বাটন /updates কার্ডে দেখানো হয় না — কার্ডে শুধু "PDF ভার্সিটির বিস্তারিত পেজে আছে"
+// লেখা ও সেই পেজের বাটন থাকে। PDF-এর আসল বাটনগুলো /university/[slug] পেজের
+// "ভর্তি সংক্রান্ত PDF" সেকশনে (id="documents") দেখা যায়।
 
 export const updates = [
   {
@@ -1057,4 +1060,27 @@ export function mergeTableRows(rows = []) {
     stripe: (grouped ? group[ri] : ri) % 2 === 0 ? "row-white" : "row-grey",
     cells: row.map((cell, ci) => ({ cell, span: span[ri][ci] })),
   }));
+}
+
+// একটা আপডেটের PDF তালিকা — sourcePdfs থাকলে সেটা, না থাকলে একটা sourcePdf।
+export function pdfLinksOf(u) {
+  if (u.sourcePdfs && u.sourcePdfs.length > 0) return u.sourcePdfs;
+  if (u.sourcePdf) return [{ label: "সার্কুলার (PDF) দেখো", href: u.sourcePdf }];
+  return [];
+}
+
+// একটা ভার্সিটির সব আপডেটের PDF একসাথে (একই ফাইল দুইবার আসবে না) — বিস্তারিত পেজের জন্য।
+export function universityPdfs(universityId) {
+  const seen = new Set();
+  const out = [];
+  updates
+    .filter((u) => u.universityId === universityId)
+    .forEach((u) =>
+      pdfLinksOf(u).forEach((pdf) => {
+        if (seen.has(pdf.href)) return;
+        seen.add(pdf.href);
+        out.push(pdf);
+      })
+    );
+  return out;
 }

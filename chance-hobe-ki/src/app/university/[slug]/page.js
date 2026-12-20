@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { universities } from "@/data/universities";
-import { updates, mergeTableRows } from "@/data/updates";
+import { updates, mergeTableRows, universityPdfs } from "@/data/updates";
 import UniversitySidebar from "@/components/UniversitySidebar";
 import EligibilityCalculator from "@/components/EligibilityCalculator";
 import DetailFoldTable from "@/components/DetailFoldTable";
@@ -140,6 +140,8 @@ export default function UniversityDetailPage({ params }) {
         extraTables: (rawExamDate.extraTables || []).filter((t) => !t.hideOnDetail),
       }
     : undefined;
+
+  const pdfs = universityPdfs(params.slug);
 
   const SITE = "https://admissioninfo.vercel.app";
   const breadcrumbLd = {
@@ -377,6 +379,44 @@ export default function UniversityDetailPage({ params }) {
             <Link className="back-link back-link-pill" href="/updates">
               সব ভার্সিটির আপডেট দেখুন →
             </Link>
+          </section>
+        )}
+
+        {pdfs.length > 0 && (
+          <section className="block" id="documents">
+            <h2>{uni.name} — ভর্তি সংক্রান্ত PDF</h2>
+            <p>সার্কুলার, ভর্তি নির্দেশিকা ও অন্যান্য অফিসিয়াল ফাইল এখান থেকে দেখতে পারবে।</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 420, marginTop: 12 }}>
+              {pdfs.map((pdf) => (
+                <a
+                  key={pdf.href}
+                  href={pdf.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 8,
+                    padding: "10px 14px",
+                    border: "1.5px solid var(--green-dark)",
+                    borderRadius: 8,
+                    background: "var(--green-dark)",
+                    color: "#fff",
+                    textDecoration: "none",
+                    fontWeight: 700,
+                    fontSize: 14,
+                    textAlign: "center",
+                  }}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 3v5h5M9 13h6M9 17h6" />
+                  </svg>
+                  {pdf.label}
+                </a>
+              ))}
+            </div>
           </section>
         )}
 
