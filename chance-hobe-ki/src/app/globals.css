@@ -2908,3 +2908,25 @@ nav.uni-nav:hover::-webkit-scrollbar-thumb {
     font-size: 16px;
   }
 }
+
+/* ভার্সিটি ডিটেইলস পেজের "ভর্তি সংক্রান্ত PDF" বাটন: মোবাইলে একটার নিচে একটা, ডেস্কটপে পাশাপাশি দুটো */
+.doc-pdf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  max-width: 420px;
+  margin-top: 12px;
+}
+@media (min-width: 768px) {
+  .doc-pdf-grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: 640px;
+  }
+  /* বেজোড় সংখ্যক হলে শেষটা মাঝখানে একা */
+  .doc-pdf-grid > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 5px);
+  }
+}
+

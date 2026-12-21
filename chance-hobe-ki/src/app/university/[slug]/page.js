@@ -386,7 +386,7 @@ export default function UniversityDetailPage({ params }) {
           <section className="block" id="documents">
             <h2>{uni.name} — ভর্তি সংক্রান্ত PDF</h2>
             <p>সার্কুলার, ভর্তি নির্দেশিকা ও অন্যান্য অফিসিয়াল ফাইল এখান থেকে দেখতে পারবে।</p>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 420, marginTop: 12 }}>
+            <div className="doc-pdf-grid">
               {pdfs.map((pdf) => (
                 <a
                   key={pdf.href}
