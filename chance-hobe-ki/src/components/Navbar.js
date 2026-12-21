@@ -26,6 +26,13 @@ const NAV_ITEMS = [
     isActive: (pathname) => pathname === "/exam-dates",
   },
   {
+    href: "/exams",
+    label: "Model Test",
+    shortLabel: "Exams",
+    iconClass: "nav-icon-exams",
+    isActive: (pathname) => pathname.startsWith("/exams"),
+  },
+  {
     href: "/news",
     label: "News",
     shortLabel: "News",
