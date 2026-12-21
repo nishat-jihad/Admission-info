@@ -18,3 +18,28 @@
 .exam-card a { margin-top: auto; padding: 9px; text-align: center; border-radius: 8px; background: var(--blue); color: #fff; text-decoration: none; }
 .exam-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 16px; border: 1px dashed #ccc; border-radius: 12px; }
 .exam-empty .exam-icon { width: 56px; height: 56px; }
+
+.exam-run { max-width: 720px; margin: 0 auto; }
+.exam-run h1 { font-size: 22px; margin: 18px 0 10px; }
+.exam-run h2 { margin: 18px 0 8px; }
+.exam-info { padding-left: 20px; line-height: 1.9; }
+.exam-pick { display: grid; gap: 10px; margin: 16px 0; padding: 14px; border: 1px solid #ddd; border-radius: 10px; }
+.exam-main-btn { width: 100%; margin: 8px 0; padding: 12px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font: inherit; cursor: pointer; }
+.exam-main-btn:disabled { opacity: .45; cursor: default; }
+.exam-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; margin: 14px 0; padding: 10px 12px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+.mcq { display: grid; gap: 8px; margin-bottom: 14px; padding: 14px; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
+.mcq-q { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+.mcq button { text-align: left; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #222; font: inherit; }
+.mcq button.picked { border-color: var(--blue); background: #e8eeff; }
+.mcq.right { background: #e9f8ee; border-color: var(--green); }
+.mcq.wrong { background: #fdeceb; border-color: var(--red); }
+.mcq.skipped { background: #eee; border-color: #aaa; }
+.mcq button.answer { border: 2px solid var(--green); }
+.mcq-why { line-height: 1.7; }
+.result-boxes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
+.result-boxes div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 2px; background: #fff; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; }
+.result-boxes strong { font-size: 18px; }
+.social-bar { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 8px 0; padding: 7px; border-radius: 6px; color: #fff; text-decoration: none; }
+.social-bar svg { width: 18px; height: 18px; fill: #fff; }
+.social-bar.fb { background: #1877f2; }
+.social-bar.tg { background: #229ed9; }

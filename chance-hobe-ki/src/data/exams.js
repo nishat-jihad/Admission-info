@@ -3,6 +3,13 @@
 export const EXAM_CATEGORIES = ["All", "DU", "RU", "JnU", "CU", "JU", "CoU", "KU", "SUST", "BUP", "HSTU", "GST", "Agri", "Medical"];
 
 export const exams = [
+  {
+    id: "jnu-a-1",
+    category: "JnU",
+    title: "JnU A ইউনিট — মডেল টেস্ট ০১",
+    subtitle: "ভার্সিটি স্ট্যান্ডার্ড MCQ",
+    points: ["সময়: ১ ঘণ্টা", "প্রতি প্রশ্ন ০.৭৫, ভুলে ০.২৫ কাটা", "যতবার ইচ্ছা দেওয়া যাবে", "র‍্যাংকিং নেই"],
+  },
   // {
   //   id: "jnu-a-1",
   //   category: "JnU",
