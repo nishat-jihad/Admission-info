@@ -10,9 +10,9 @@ export default function ExamsList() {
 
   return (
     <>
-      <div className="exam-cats" role="group" aria-label="ভার্সিটি বাছাই করো">
+      <div className="np-catbar" role="group" aria-label="ভার্সিটি বাছাই করো">
         {EXAM_CATEGORIES.map((c) => (
-          <button key={c} type="button" aria-pressed={c === active} onClick={() => setActive(c)}>
+          <button key={c} type="button" className={`np-cat${c === active ? " is-active" : ""}`} aria-pressed={c === active} onClick={() => setActive(c)}>
             {c}
           </button>
         ))}

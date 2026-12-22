@@ -66,6 +66,8 @@ export default function ExamRunner() {
         {back}
         <h1>JnU A ইউনিট — মডেল টেস্ট ০১</h1>
         <div className="exam-detail">
+        <div>
+        <h2>পরীক্ষার তথ্য</h2>
         <ul className="exam-info">
           <li>ভার্সিটি স্ট্যান্ডার্ড MCQ পরীক্ষা</li>
           <li>মোট প্রশ্ন {bn(n)}টি, পূর্ণমান {bn(n * MARK)}, সময় ১ ঘণ্টা</li>
@@ -74,7 +76,8 @@ export default function ExamRunner() {
           <li>মাঝপথে বের হলে কিছুই সেভ হবে না, প্রথম থেকে শুরু করতে হবে</li>
           <li>আসল ভর্তি পরীক্ষায় এখান থেকে কোনো প্রশ্ন কমন আসবে না; এটা শুধু অনুশীলনের জন্য</li>
         </ul>
-        <div>
+        </div>
+        <div className="exam-side">
         <fieldset className="exam-pick">
           <legend>কোন কোন বিষয়ে পরীক্ষা দেবে?</legend>
           {["physics", "chemistry"].map((k) => (

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ExamsList from "@/components/ExamsList";
+import "@/styles/news.css";
 import "@/styles/exams.css";
 
 export const metadata = {
@@ -14,7 +15,7 @@ export default function ExamsPage() {
   return (
     <>
       <Navbar />
-      <main className="page exams-page">
+      <main className="news-page news-portal exams-page">
         <Link className="general-back-btn" href="/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -22,12 +23,12 @@ export default function ExamsPage() {
           হোমে ফিরে যাও
         </Link>
 
-        <header className="exams-header">
-          <h1>
+        <header className="news-portal-head exams-header">
+          <h1 className="news-portal-title">
             <span className="exam-icon" aria-hidden="true" />
             Practise Model Test
           </h1>
-          <p>সামনের ভার্সিটির ভর্তি পরীক্ষার আগে একটা সাধারণ মডেল টেস্ট দিয়ে নাও।</p>
+          <p className="news-portal-lead">সামনের ভার্সিটির ভর্তি পরীক্ষার আগে একটা সাধারণ মডেল টেস্ট দিয়ে নাও।</p>
         </header>
 
         <div className="exams-notice">

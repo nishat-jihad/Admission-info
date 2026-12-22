@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import ExamRunner from "@/components/ExamRunner";
 import { exams } from "@/data/exams";
+import "@/styles/news.css";
 import "@/styles/exams.css";
 
 export const generateStaticParams = () => exams.map((e) => ({ id: e.id }));
@@ -11,7 +12,7 @@ export default function ExamPage({ params }) {
   return (
     <>
       <Navbar showBreaking={false} />
-      <main className="page exams-page exam-run">
+      <main className="news-page news-portal exams-page exam-run">
         <ExamRunner />
       </main>
     </>
