@@ -16,6 +16,7 @@ export default function ExamRunner() {
   const [finished, setFinished] = useState(false);
   const [endAt, setEndAt] = useState(0);
   const [left, setLeft] = useState(TIME);
+  const [filter, setFilter] = useState("all"); // রেজাল্টে কোন প্রশ্নগুলো দেখাবে
 
   const mine = ["physics", "chemistry", optional].filter(Boolean);
 
@@ -108,33 +109,46 @@ export default function ExamRunner() {
       else if (p !== undefined) wrong++;
     }));
     const boxes = [
-      ["সঠিক", right], ["ভুল", wrong], ["স্কিপ", total(mine) - right - wrong],
-      ["কাটা গেছে", wrong * NEG], ["নেট নম্বর", right * MARK - wrong * NEG],
+      ["সঠিক", right, "right"], ["ভুল", wrong, "wrong"], ["স্কিপ", total(mine) - right - wrong, "skipped"],
+      ["কাটা গেছে", wrong * NEG, "wrong"], ["নেট নম্বর", right * MARK - wrong * NEG, "all"],
     ];
+    const matches = (k, i) => {
+      const p = answers[`${k}-${i}`];
+      const state = p === undefined ? "skipped" : p === questions[k][i][2] ? "right" : "wrong";
+      return filter === "all" || filter === state;
+    };
+    const shown = mine
+      .map((k) => [k, questions[k].map((_, i) => i).filter((i) => matches(k, i))])
+      .filter(([, list]) => list.length);
     return (
       <>
         {back}
         <h1>তোমার রেজাল্ট</h1>
         <div className="result-boxes">
-          {boxes.map(([label, v]) => (
-            <div key={label}><strong>{bn(v)}</strong><span>{label}</span></div>
+          {boxes.map(([label, v, type]) => (
+            <button type="button" key={label} aria-pressed={filter === type} onClick={() => setFilter(filter === type ? "all" : type)}>
+              <strong>{bn(v)}</strong><span>{label}</span>
+            </button>
           ))}
         </div>
-        {mine.map((k) => (
+        {!shown.length && <p>এই ভাগে কোনো প্রশ্ন নেই।</p>}
+        {shown.map(([k, list]) => (
           <section key={k}>
             <h2>{SUBJECTS[k]}</h2>
-            {questions[k].map((_, i) => card(k, i, true))}
+            {list.map((i) => card(k, i, true))}
           </section>
         ))}
         <p>সাজেশন, আপডেট ও অ্যানালাইসিস পেতে যুক্ত হও</p>
-        <a className="social-bar fb" href="https://www.facebook.com/admissioninfo26" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24"><path d="M16.75,9H13.5V7a1,1,0,0,1,1-1h2V3H14a4,4,0,0,0-4,4V9H8v3h2v9h3.5V12H16Z" /></svg>
-          Facebook পেজ
-        </a>
-        <a className="social-bar tg" href="https://t.me/admissioninfo26" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24"><path d="M2 11.5 21 4l-3 16-6-4.5-3 3v-5l8-7-10 6z" /></svg>
-          Telegram চ্যানেল
-        </a>
+        <div className="social-row">
+          <a className="social-bar fb" href="https://www.facebook.com/admissioninfo26" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M16.75,9H13.5V7a1,1,0,0,1,1-1h2V3H14a4,4,0,0,0-4,4V9H8v3h2v9h3.5V12H16Z" /></svg>
+            Facebook পেজ
+          </a>
+          <a className="social-bar tg" href="https://t.me/admissioninfo26" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M2 11.5 21 4l-3 16-6-4.5-3 3v-5l8-7-10 6z" /></svg>
+            Telegram চ্যানেল
+          </a>
+        </div>
       </>
     );
   }
