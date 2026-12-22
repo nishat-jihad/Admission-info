@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import BreakingNewsBar from "@/components/BreakingNewsBar";
 import { AppMenuButton } from "@/components/AppMenu";
 import { IS_APP } from "@/lib/appConfig";
+import { useExamsOpen } from "@/lib/examLaunch";
 
 // Mobile ও PC — দুই জায়গাতেই একই আইকন, একই ক্রম।
 // PC: উপরের navbar-এ আইকন + নিচে পেজের নাম | Mobile: নিচের app-style bottom bar (আইকন + নাম)
@@ -110,6 +111,9 @@ function NavbarInner() {
   const rawPath = usePathname() || "/";
   const pathname = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
 
+  const examsOpen = useExamsOpen();
+  const items = NAV_ITEMS.filter((item) => item.href !== "/exams" || examsOpen);
+
   return (
     <header className="navbar">
       <Link href="/" className="logo-block">
@@ -124,7 +128,7 @@ function NavbarInner() {
       </Link>
 
       <nav className="nav-links" aria-label="Main navigation">
-        {NAV_ITEMS.map((item) => {
+        {items.map((item) => {
           const active = item.isActive(pathname);
           return (
             <Link
