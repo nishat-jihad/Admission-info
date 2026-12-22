@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { SUBJECTS, questions } from "@/data/jnuModelTest1";
 
@@ -163,9 +163,14 @@ export default function ExamRunner() {
         <span>বাকি সময় {bn(Math.floor(left / 60))}:{bn(String(left % 60).padStart(2, "0"))}</span>
       </div>
       {questions[current].map((_, i) => card(current, i, false))}
-      {rest.map((k) => (
-        <button type="button" className="exam-main-btn" key={k} onClick={() => go(k)}>{SUBJECTS[k]} শুরু করো</button>
-      ))}
+      <div className="next-row">
+        {rest.map((k, i) => (
+          <Fragment key={k}>
+            {i > 0 && <span>বা</span>}
+            <button type="button" className="exam-main-btn" onClick={() => go(k)}>{SUBJECTS[k]} শুরু করো</button>
+          </Fragment>
+        ))}
+      </div>
       {!rest.length && (
         <button type="button" className="exam-main-btn" onClick={() => setFinished(true)}>সাবমিট করো</button>
       )}
