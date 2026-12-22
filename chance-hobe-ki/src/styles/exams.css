@@ -15,16 +15,20 @@
 .exam-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
 .exam-card h2 { font-size: 18px; }
 .exam-card ul { padding-left: 18px; line-height: 1.8; }
-.exam-card a { margin-top: auto; padding: 9px; text-align: center; border-radius: 8px; background: var(--blue); color: #fff; text-decoration: none; }
+.exam-card a { align-self: flex-start; margin-top: auto; padding: 9px 20px; text-align: center; border-radius: 999px; background: var(--blue); color: #fff; text-decoration: none; }
 .exam-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 16px; border: 1px dashed #ccc; border-radius: 12px; }
 .exam-empty .exam-icon { width: 56px; height: 56px; }
 
-.exam-run { max-width: 720px; margin: 0 auto; }
-.exam-run h1 { font-size: 22px; margin: 18px 0 10px; }
+.exams-page, .exams-page h1, .exams-page h2, .exams-page p, .exams-header { text-align: left; }
+.exams-header h1 { justify-content: flex-start; }
+.exam-run { max-width: 960px; margin: 0; }
+.exam-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 700px) { .exam-detail { grid-template-columns: 1fr; gap: 0; } }
+.exam-run h1 { font-size: 22px; margin: 18px 0 10px; text-align: left; }
 .exam-run h2 { margin: 18px 0 8px; }
 .exam-info { padding-left: 20px; line-height: 1.9; }
 .exam-pick { display: grid; gap: 10px; margin: 16px 0; padding: 14px; border: 1px solid #ddd; border-radius: 10px; }
-.exam-main-btn { width: 100%; margin: 8px 0; padding: 12px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font: inherit; cursor: pointer; }
+.exam-main-btn { display: block; width: auto; min-width: 200px; margin: 8px 0; padding: 12px 28px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: inherit; cursor: pointer; }
 .exam-main-btn:disabled { opacity: .45; cursor: default; }
 .exam-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; margin: 14px 0; padding: 10px 12px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
 .mcq { display: grid; gap: 8px; margin-bottom: 14px; padding: 14px; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
