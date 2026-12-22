@@ -29,7 +29,9 @@ export default function ExamRunner() {
     return () => clearInterval(t);
   }, [endAt, finished]);
 
-  useEffect(() => window.scrollTo(0, 0), [current, finished]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [current, finished]);
 
   const back = <Link className="general-back-btn" href="/">হোমে ফিরে যাও</Link>;
 
