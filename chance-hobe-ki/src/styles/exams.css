@@ -7,12 +7,10 @@
   -webkit-mask: url("/icons/nav-exams.png") center / contain no-repeat;
   mask: url("/icons/nav-exams.png") center / contain no-repeat;
 }
-.exams-notice { border-left: 4px solid var(--orange); background: #fff7ef; padding: 12px 14px; line-height: 1.7; font-size: 14px; }
-.exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-.exam-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
-.exam-card h2 { font-size: 18px; }
-.exam-card ul { padding-left: 18px; line-height: 1.8; }
-.exam-card a { align-self: center; margin-top: auto; padding: 7px 18px; font-size: 13.5px; font-weight: 700; text-align: center; border-radius: 999px; background: var(--blue); color: #fff; text-decoration: none; }
+.exams-notice { border-left: 4px solid var(--orange); background: #fff7ef; padding: 12px 14px; margin-bottom: 28px; border-radius: 16px; line-height: 1.7; font-size: 14px; }
+.exam-grid .uni-name-badge { line-height: 1.4; }
+@media (max-width: 899px) { .exam-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); } }
+@media (min-width: 900px) { .exam-grid { grid-template-columns: repeat(3, 1fr); } }
 .exam-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 16px; border: 1px dashed #ccc; border-radius: 12px; }
 .exam-empty .exam-icon { width: 56px; height: 56px; }
 

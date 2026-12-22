@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { exams, EXAM_CATEGORIES } from "@/data/exams";
+import { universities } from "@/data/universities";
 
 export default function ExamsList() {
   const [active, setActive] = useState("All");
@@ -24,20 +26,28 @@ export default function ExamsList() {
           <p>এই মুহূর্তে কোনো মডেল টেস্ট নেই।</p>
         </div>
       ) : (
-        <div className="exam-grid">
-          {list.map((e) => (
-            <article className="exam-card" key={e.id}>
-              <h2>{e.title}</h2>
-              <p>{e.subtitle}</p>
-              <ul>
-                {e.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              {/* বিস্তারিত পেজ (/exams/[id]) পরের ধাপে বানাতে হবে */}
-              <Link href={`/exams/${e.id}`}>মডেল টেস্টের বিস্তারিত</Link>
-            </article>
-          ))}
+        <div className="cards-grid exam-grid">
+          {list.map((e) => {
+            const uni = universities[e.category === "Agri" ? "krishi" : e.category.toLowerCase()];
+            return (
+              <article className="uni-card" key={e.id}>
+                <div className="uni-photo" style={{ background: `linear-gradient(135deg, ${uni?.color || "#333"}, #101010)` }}>
+                  {uni?.photo && <Image src={uni.photo} alt={`${uni.name} campus`} fill sizes="(max-width: 640px) 100vw, 340px" />}
+                </div>
+                <h2 className="uni-name-badge">{e.title}</h2>
+                <ul className="uni-reqs">
+                  {[e.subtitle, ...e.points].map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <div className="uni-actions">
+                  <Link href={`/exams/${e.id}`} className="btn-details">
+                    মডেল টেস্টের বিস্তারিত
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </>
