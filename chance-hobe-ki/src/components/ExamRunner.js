@@ -10,6 +10,7 @@ const total = (keys) => keys.reduce((s, k) => s + questions[k].length, 0);
 
 export default function ExamRunner() {
   const [optional, setOptional] = useState("");
+  const [first, setFirst] = useState(""); // কোন বিষয় দিয়ে শুরু করবে
   const [current, setCurrent] = useState(""); // খালি = এখনো শুরু হয়নি
   const [done, setDone] = useState([]);
   const [answers, setAnswers] = useState({});
@@ -92,7 +93,17 @@ export default function ExamRunner() {
             </label>
           ))}
         </fieldset>
-        <button type="button" className="exam-main-btn" disabled={!optional} onClick={() => { setEndAt(Date.now() + TIME * 1000); setCurrent("physics"); }}>
+        {optional && (
+          <fieldset className="exam-pick">
+            <legend>কোন বিষয় আগে দাগাবে?</legend>
+            {mine.map((k) => (
+              <label key={k}>
+                <input type="radio" name="first" checked={first === k} onChange={() => setFirst(k)} /> {SUBJECTS[k]}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <button type="button" className="exam-main-btn" disabled={!optional || !mine.includes(first)} onClick={() => { setEndAt(Date.now() + TIME * 1000); setCurrent(first); }}>
           মডেল টেস্ট দাও
         </button>
         </div>
