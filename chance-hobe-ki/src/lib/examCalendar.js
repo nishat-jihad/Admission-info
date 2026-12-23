@@ -180,17 +180,22 @@ export const APPLY_LINKS = {
   cu: "https://admission.cu.ac.bd/",
   // AFMC, আর্মি ও নেভি মেডিকেল: আবেদন শুরু ২৯ নভেম্বর ২০২৬ দুপুর ১২টা, শেষ ৪ জানুয়ারি ২০২৭ রাত ১১:৫৯টা
   afmc: "https://afmc.teletalk.com.bd/",
-  // BUP: আবেদন ১ ডিসেম্বর ২০২৬ – ৫ জানুয়ারি ২০২৭
+  // BUP: আবেদন ১ ডিসেম্বর ২০২৬ – ৫ জানুয়ারি ২০২৭ (admission.bup.edu.bd)
   bup: "https://admission.bup.edu.bd/Admission/Home",
   // RUET: আবেদন ১২ ডিসেম্বর ২০২৬ সকাল ১০টা – ৭ জানুয়ারি ২০২৭ বিকাল ৫টা (অফিশিয়াল সাইট admission.ruet.ac.bd)
   ruet: "https://admission.ruet.ac.bd/",
   // খুবি: আবেদন ১০ ডিসেম্বর ২০২৬ – ১০ জানুয়ারি ২০২৭ (ku_a-র লিংকেই পুরো খুবির আবেদন)
   ku_a: "https://admission.ku.ac.bd/",
-  // BUTEX: আবেদন ১০ ডিসেম্বর ২০২৬ – ১০ জানুয়ারি ২০২৭ রাত ১১:৫৯টা (Teletalk-এর মাধ্যমে)
+  // BUTEX: আবেদন ১ ডিসেম্বর ২০২৬ সকাল ১০টা – ১০ জানুয়ারি ২০২৭ রাত ১১:৫৯টা (Teletalk-এর মাধ্যমে)
   butex: "http://but.teletalk.com.bd/",
   // কুবি: আবেদন ১৫ ডিসেম্বর ২০২৬ – ৩১ ডিসেম্বর ২০২৬ (দিন-রাত যেকোনো সময়, বন্ধের দিনেও)। পপআপ এই সময়সীমার মধ্যেই নিজে থেকে আসবে।
   // ভর্তি সংক্রান্ত সব তথ্য ও অনলাইন আবেদন: https://cou-admission.com (ভর্তি নির্দেশিকা ২০২৬-২৭)
   cou: "https://cou-admission.com/",
+  // MIST: আবেদন ২১ ডিসেম্বর ২০২৬ সকাল ১০টা – ১৪ জানুয়ারি ২০২৭ রাত ১১:৫৯টা (পোর্টাল admission.mist.ac.bd)
+  mist: "https://admission.mist.ac.bd/",
+  // HSTU: আবেদন ২৩ ডিসেম্বর ২০২৬ – ১৫ জানুয়ারি ২০২৭ (A ও B ইউনিট একই সাইটে)
+  hstu_a: "https://hstu.ac.bd/admission/index",
+  hstu_b: "https://hstu.ac.bd/admission/index",
   // SUST: আবেদন ২০ ডিসেম্বর ২০২৬ – ২ জানুয়ারি ২০২৭ (A ও B ইউনিট, শুধু admission.sust.edu.bd-এর মাধ্যমে)
   sust: "https://admission.sust.edu.bd/",
   // GST গুচ্ছ: আবেদন ১৫ ডিসেম্বর ২০২৬ দুপুর ১২টা – ১৫ জানুয়ারি ২০২৭ রাত ১১:৫৯টা

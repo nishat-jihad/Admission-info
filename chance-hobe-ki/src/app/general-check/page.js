@@ -292,7 +292,7 @@ export default function GeneralCheckPage() {
                 <li>Comilla University — মোট GPA ৫.৫০ (B/C ইউনিট, মানবিক/ব্যবসায় শিক্ষা); A ইউনিট (বিজ্ঞান) ৬.৫০</li>
                 <li>GST গুচ্ছ (২৩টি বিশ্ববিদ্যালয়) — A ইউনিট (বিজ্ঞান) মোট GPA ৬.৫০; B/C ইউনিট ৬.০০</li>
                 <li>Jagannath University — মোট GPA ৭.৫০</li>
-                <li>HSTU — মোট GPA ৭.৫০</li>
+                <li>HSTU — SSC ও HSC প্রতিটিতে ৩.২৫ সহ মোট GPA ৭.০০ (A ও B ইউনিট)</li>
               </ul>
               <p>
                 তবে শুধু আবেদনযোগ্যতা পূরণ হওয়া মানেই চান্স পাওয়া নিশ্চিত না — আসনসংখ্যা,

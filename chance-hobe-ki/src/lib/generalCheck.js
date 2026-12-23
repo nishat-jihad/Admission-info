@@ -103,11 +103,10 @@ function buildChecks(id, v) {
       break;
     }
     case "mist": {
-      const keys = ["phy", "chem", "hm", "eng"];
+      const keys = ["phy", "chem", "hm"];
       add("SSC GPA", v.ssc, c.minSsc);
-      add("HSC GPA", v.hsc, c.minHsc);
       keys.forEach((k) => subj(k, c.minSubject));
-      net(keys, c.minNet, `${names(keys)} — চার বিষয়ের মোট GPA`);
+      net(keys, c.minNet, `${names(keys)} — তিন বিষয়ের মোট GPA`);
       break;
     }
     case "ruet": {

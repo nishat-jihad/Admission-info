@@ -193,7 +193,7 @@ export default function EligibilityCalculator({ id, uni }) {
         <div className="circular-update-note" style={{ color: "var(--green-dark)" }}>
           এই তথ্য ২০২৬ সালের সার্কুলার অনুযায়ী আপডেট করা হয়েছে।
         </div>
-      ) : id === "jnu" || id === "krishi" || id === "cu" || id === "cou" || id === "gst" || id === "sust" ? (
+      ) : id === "jnu" || id === "krishi" || id === "cu" || id === "cou" || id === "gst" || id === "sust" || id === "hstu_a" || id === "hstu_b" || id === "ruet" || id === "mist" || id === "butex" || id === "afmc" || id === "bup" ? (
         <div className="circular-update-note" style={{ color: "var(--green-dark)" }}>
           এই তথ্য ২০২৬ সালের সার্কুলার অনুযায়ী আপডেট করা হয়েছে।
         </div>

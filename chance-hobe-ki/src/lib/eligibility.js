@@ -33,23 +33,24 @@ export function checkEligibility(uniId, vals, opts = {}) {
   }
 
   if (uniId === "mist") {
-    const net = (vals.phy || 0) + (vals.chem || 0) + (vals.math || 0) + (vals.eng || 0);
+    // ২০২৬-২৭: SSC-তে (৪র্থ বিষয় ব্যতীত) ন্যূনতম ৪.০০; HSC-তে উচ্চতর গণিত, পদার্থ ও রসায়ন —
+    // প্রতিটিতে ন্যূনতম ৩.৫০ এবং তিন বিষয়ে মোট ১২.০০ (ইংরেজি ও HSC-র মোট GPA-র আলাদা শর্ত নেই)।
+    const net = (vals.phy || 0) + (vals.chem || 0) + (vals.math || 0);
     return (
       (vals.ssc || 0) >= c.minSsc &&
-      (vals.hsc || 0) >= c.minHsc &&
       (vals.phy || 0) >= c.minSubject &&
       (vals.chem || 0) >= c.minSubject &&
       (vals.math || 0) >= c.minSubject &&
-      (vals.eng || 0) >= c.minSubject &&
       net >= c.minNet
     );
   }
 
   if (uniId === "ruet") {
+    // ২০২৬-২৭: SSC-তে ন্যূনতম ৪.০০; HSC-তে উচ্চতর গণিত, পদার্থ ও রসায়ন — প্রতিটিতে ন্যূনতম ৪.০০
+    // এবং তিন বিষয়ে মোট ১৩.০০ (HSC-র মোট GPA-র আলাদা শর্ত নেই)।
     const net = (vals.hm || 0) + (vals.phy || 0) + (vals.chem || 0);
     return (
       (vals.ssc || 0) >= c.minSsc &&
-      (vals.hsc || 0) >= c.minHsc &&
       (vals.hm || 0) >= c.minSubject &&
       (vals.phy || 0) >= c.minSubject &&
       (vals.chem || 0) >= c.minSubject &&
