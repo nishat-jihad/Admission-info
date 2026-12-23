@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useExamsOpen } from "@/lib/examLaunch";
+import { OPEN_LABEL, useExamsOpen } from "@/lib/examLaunch";
 
 export default function ExamGate({ children }) {
   const open = useExamsOpen();
@@ -10,7 +10,7 @@ export default function ExamGate({ children }) {
   return (
     <>
       <Link className="general-back-btn" href="/">হোমে ফিরে যাও</Link>
-      <p style={{ marginTop: 24, textAlign: "center" }}>মডেল টেস্ট ৩০ ডিসেম্বর থেকে চালু হবে।</p>
+      <p style={{ marginTop: 24, textAlign: "center" }}>মডেল টেস্ট {OPEN_LABEL} থেকে চালু হবে।</p>
     </>
   );
 }
