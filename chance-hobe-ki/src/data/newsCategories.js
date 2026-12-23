@@ -24,6 +24,7 @@ export const CATEGORIES = [
 ];
 
 export const NEWS_CATEGORIES = {
+  "sust-olympiad-medalists-admission-without-test-2026-27": ["সার্কুলার", "ইঞ্জিনিয়ারিং", "ভার্সিটি"],
   "gst-admission-2026-27-apply-15-december-to-15-january": ["গুচ্ছ", "সার্কুলার", "ভার্সিটি", "পরীক্ষা"],
   "cou-admission-2026-27-apply-15-december-exam-5-february": ["সার্কুলার", "ভার্সিটি", "পরীক্ষা"],
   "cu-admission-2026-27-apply-10-december-exam-29-january": ["সার্কুলার", "ভার্সিটি", "পরীক্ষা"],
